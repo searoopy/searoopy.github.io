@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tower Maker 프레스킷</title>
+<meta property="og:title" content="Tower Maker: Idle Skyscraper — Press kit">
+<meta property="og:description" content="Fact sheet, key art, icon and screenshots (KO/EN/JA). GuRis Studio.">
+<meta property="og:image" content="https://guris.kr/assets/tower/og_en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/tower/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;800;900&family=Noto+Sans+JP:wght@500;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, but tidy: a press kit people come to for facts and files
+   IDEA the game's own lobby directory board: floors as sections, gold sign lettering on navy, sky outside
+   PICTURE the store feature graphic (twins + tower) large in a sky band, then the 8 screenshots on a navy wall
+   COLOUR sky #4aa3e6 field, suit navy #1b2152, sign gold #f4b930, tie red #d8323c for video marks only
+   TYPE Gothic A1 900 for titles, Noto Sans KR/JP body
+   LAYOUT title across the top, feature graphic beneath full width, action row; then facts|about, gallery, art grid, video|coupon */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1330);--ink:light-dark(#141a3a,#eef1ff);--mute:light-dark(#4b5275,#aab2d8);--line:light-dark(#dfe4f2,#2a3263);--sky:#4aa3e6;--sky2:#a7d8f7;--navy:#1b2152;--gold:#f4b930;--red:#d8323c;--card:light-dark(#f3f7fd,#161c42);--soft:light-dark(#e8f4fd,#121a3f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+html:lang(ja) body{font-family:"Noto Sans JP","Noto Sans KR",system-ui,sans-serif}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Gothic A1","Noto Sans JP",sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);font-weight:900}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:900;margin-bottom:20px}
+h3{font-size:18px;font-weight:800}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);background:var(--navy);color:#fff}
+.bar img{width:36px;height:36px;border-radius:9px}
+.bar b{font-family:"Gothic A1",sans-serif;font-weight:800;font-size:16px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.langs{display:flex;gap:4px;background:#ffffff1a;border-radius:10px;padding:3px}
+.langs button{font:700 14px/1 "Noto Sans KR",sans-serif;color:#fff;background:none;border:0;border-radius:8px;min-width:44px;height:38px;padding:0 8px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+button:focus-visible,a:focus-visible,.gal:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 100%);color:#0b1640}
+.hero .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;margin-bottom:24px}
+.hero p.sub{font-size:18px;font-weight:500;margin:10px 0 0;max-width:60ch}
+.date{font-family:"Gothic A1",sans-serif;font-weight:900;font-size:clamp(20px,2.4vw,26px);background:var(--navy);color:var(--gold);padding:10px 16px;border-radius:12px;white-space:nowrap}
+.feat{border-radius:18px;overflow:hidden;box-shadow:0 14px 0 -6px #1b215233;aspect-ratio:1024/500;background:#7fc0ee}
+.feat img{width:100%;height:100%;object-fit:cover}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;font:700 16px/1 "Noto Sans KR","Noto Sans JP",sans-serif;text-decoration:none;border:2px solid var(--navy);background:#ffffffd9;color:var(--navy);cursor:pointer}
+.btn.main{background:var(--navy);color:var(--gold)}
+.btn small{font-weight:500;opacity:.8;white-space:nowrap}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.hero .note{color:#1b2152d0}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px)}
+dl.facts{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);border-top:2px solid var(--ink)}
+dl.facts dt,dl.facts dd{margin:0;padding:11px 0;border-bottom:1px solid var(--line)}
+dl.facts dt{font-weight:700;padding-right:18px;color:var(--mute)}
+dl.facts dd a{overflow-wrap:anywhere}
+.about p{margin:0 0 14px;max-width:68ch}
+.about ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.about li{padding:12px 14px 12px 62px;background:var(--card);border-radius:12px;position:relative}
+.about li::before{content:attr(data-f);position:absolute;left:12px;top:13px;font:900 12px/26px "Gothic A1",sans-serif;width:38px;text-align:center;background:var(--navy);color:var(--gold);border-radius:6px}
+.about li b{display:block}
+.wall{background:var(--navy);color:#fff}
+.wall .note{color:#c9d0f2}
+.wallhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.wallhead h2{margin-bottom:6px}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-color:var(--gold) #ffffff22}
+.cell{flex:0 0 clamp(170px,22vw,230px);scroll-snap-align:start;display:grid;gap:8px}
+.shot{padding:0;border:0;background:#2a3263;cursor:zoom-in;border-radius:14px;overflow:hidden;aspect-ratio:9/16}
+.shot img{width:100%;height:100%;object-fit:cover}
+.dl{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:10px;font:700 14px/1 "Noto Sans KR","Noto Sans JP",sans-serif;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer;padding:0 14px;white-space:nowrap}
+.wall .dl{color:var(--gold)}
+.galnav{display:flex;gap:8px}
+.galnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);background:none;color:var(--gold);font-size:22px;line-height:1;cursor:pointer}
+.arts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1000px){.arts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.arts{grid-template-columns:minmax(0,1fr)}}
+.art{background:var(--card);border-radius:16px;padding:14px;display:grid;gap:12px;align-content:start}
+.art .pic{position:relative;border-radius:10px;overflow:hidden;background:#7fc0ee;aspect-ratio:16/10}
+.art .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art .pic.contain{background:linear-gradient(180deg,var(--sky),var(--sky2))}
+.art .pic.contain img{inset:10% auto auto 50%;width:auto;height:80%;transform:translateX(-50%);border-radius:22%}
+.art .pic.tall img{object-position:50% 82%}
+.art .pic.wide img{object-fit:contain}
+.art .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.art .meta span{font-size:14px;color:var(--mute);white-space:nowrap}
+.light{background:var(--soft)}
+.vids{display:grid;gap:12px}
+.vid{display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;background:var(--bg);text-decoration:none;border:1px solid var(--line)}
+.vid i{flex:none;width:52px;height:52px;border-radius:12px;background:var(--red);display:grid;place-items:center}
+.vid i::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.vid span{display:block;font-size:14px;color:var(--mute)}
+.ticket{position:relative;background:var(--gold);color:#2a1d00;border-radius:18px;padding:24px 26px 22px;overflow:hidden}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--soft)}
+.ticket::before{left:-14px}
+.ticket::after{right:-14px}
+.code{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0;padding:14px 16px;border:2px dashed #2a1d0066;border-radius:12px}
+.code b{font:900 clamp(26px,4vw,36px)/1 "Gothic A1",sans-serif;letter-spacing:.04em;flex:1;white-space:nowrap}
+.code button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--navy);color:var(--gold);font:700 15px/1 "Noto Sans KR","Noto Sans JP",sans-serif;cursor:pointer}
+.ticket p{margin:0 0 6px}
+.ticket .small{font-size:14px;opacity:.88}
+.event{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:36px}
+.event img{border-radius:14px}
+.event h3{font-size:24px;margin-bottom:10px}
+.event p{margin:0}
+footer{background:var(--navy);color:#c9d0f2;font-size:15px}
+footer p{margin:0 0 8px;max-width:80ch}
+footer a{color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:calc(100% - 32px);box-shadow:0 0 0 1px #ffffff33}
+.toast.on{opacity:1}
+.lb{position:fixed;inset:0;background:#070a1ee8;z-index:8;display:none;align-items:center;justify-content:center;padding:16px;flex-direction:column;gap:12px}
+.lb.on{display:flex}
+.lb img{max-height:calc(100% - 72px);width:auto;border-radius:12px}
+.lb .row{display:flex;gap:10px}
+.lb .dl{color:var(--gold)}
+@media(max-width:800px){.two,.event{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero p.sub{font-size:16px}.bar b{font-size:14px}.btn{flex:1 1 100%;justify-content:center}.galnav{display:none}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <img src="img/icon_256.png" alt="">
+  <b data-k="bar">타워 메이커 프레스킷</b>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-l="ko" aria-pressed="true">한국어</button>
+    <button type="button" data-l="en" aria-pressed="false">EN</button>
+    <button type="button" data-l="ja" aria-pressed="false">日本語</button>
+  </div>
+</header>
+
+<section class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1 data-k="title">타워 메이커: 방치형 고층 빌딩</h1>
+        <p class="sub" data-k="sub">1층 빵집 하나에서 구름 위 200층까지. 1인 개발 방치형 빌딩 게임.</p>
+      </div>
+      <div class="date" data-k="date">12월 19일 App Store 출시</div>
+    </div>
+    <div class="feat"><img id="featImg" src="img/feature_ko_s.jpg" alt="타워 메이커 대표 이미지: 쌍둥이 비서와 빌딩"></div>
+    <div class="acts">
+      <button class="btn main" type="button" id="zipBtn"><span data-k="zip">전체 자료 받기</span> <small id="zipSize">ZIP 13 MB</small></button>
+      <a class="btn" href="https://apps.apple.com/app/id6829129449">App Store</a>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.guris.towermaker">Google Play</a>
+      <a class="btn" href="https://youtu.be/Cu0e109Iuzg" data-k="mvbtn">주제가 MV 보기</a>
+    </div>
+    <p class="note" data-k="zipnote">ZIP 안에는 아이콘, 키아트, 겨울 축제 이미지, 그리고 한국어·영어·일본어 대표 이미지와 스크린샷 8장이 들어 있습니다.</p>
+  </div>
+</section>
+
+<section class="band" id="facts">
+  <div class="wrap two">
+    <div>
+      <h2 data-k="factsH">한눈에</h2>
+      <dl class="facts" id="factsList"></dl>
+    </div>
+    <div class="about">
+      <h2 data-k="aboutH">게임 소개</h2>
+      <div id="aboutText"></div>
+      <ul id="featList"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band wall" id="shots">
+  <div class="wrap">
+    <div class="wallhead">
+      <div>
+        <h2 data-k="shotsH">스크린샷</h2>
+        <p class="note" data-k="shotsNote">1080×1920. 누르면 크게 보고, 아래 버튼으로 받을 수 있습니다. 언어를 바꾸면 스크린샷 글자도 바뀝니다.</p>
+      </div>
+      <div class="galnav"><button type="button" id="gp" aria-label="Previous">‹</button><button type="button" id="gn" aria-label="Next">›</button></div>
+    </div>
+    <div class="gal" id="gal" tabindex="0"></div>
+  </div>
+</section>
+
+<section class="band" id="art">
+  <div class="wrap">
+    <h2 data-k="artH">아이콘·아트</h2>
+    <div class="arts" id="arts"></div>
+  </div>
+</section>
+
+<section class="band light" id="video">
+  <div class="wrap two">
+    <div>
+      <h2 data-k="vidH">영상</h2>
+      <div class="vids">
+        <a class="vid" href="https://youtu.be/Cu0e109Iuzg"><i></i><div><b data-k="mvT">주제가 실사 MV 「세계 최고의 빌딩」</b><span data-k="mvS">12월 10일 20시(한국 시간) 유튜브 프리미어</span></div></a>
+        <a class="vid" href="https://youtu.be/ht2-4JB88cg"><i></i><div><b data-k="tzT">티저 영상</b><span>youtu.be/ht2-4JB88cg</span></div></a>
+      </div>
+    </div>
+    <div>
+      <h2 data-k="cpH">시청자 선물 쿠폰</h2>
+      <div class="ticket">
+        <p data-k="cpP">영상 설명란이나 고정 댓글에 넣어 주시면 시청자분들께 선물이 됩니다.</p>
+        <div class="code"><b>GANGNAM100</b><button type="button" id="copy" data-k="copy">복사</button></div>
+        <p><strong data-k="cpR">다이아 100개 · 2027년 3월 31일까지</strong></p>
+        <p class="small" data-k="cpS">출시 후 첫 업데이트부터 게임의 설정 → '쿠폰 입력'에서 쓸 수 있습니다. 계정마다 한 번.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap event">
+    <img src="img/event_winter_s.jpg" alt="겨울 눈꽃 축제 이벤트 이미지" id="evImg">
+    <div>
+      <h3 data-k="evH">출시 기념 '겨울 눈꽃 축제'</h3>
+      <p data-k="evP">12월 18일부터 1월 17일까지. 거리에 눈꽃 나무와 호떡 가판이 들어서고, 축제 과제 네 개를 모두 채우면 한정 장식 '눈사람 가족'을 받습니다.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p data-k="use">이 페이지의 이미지와 영상은 게임 소개 기사·영상·방송에 자유롭게 쓰셔도 됩니다. 잘라 쓰거나 크기를 바꿔도 괜찮습니다.</p>
+    <p><span data-k="contact">문의</span>: <a href="https://x.com/guris_studio">X @guris_studio</a> · <a href="mailto:guristest@gmail.com">guristest@gmail.com</a> · <a href="../../">guris.kr</a></p>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot">
+  <img id="lbImg" alt="">
+  <div class="row"><button class="dl" type="button" id="lbDl" data-k="save">받기</button><button class="dl" type="button" id="lbX" aria-label="Close">✕</button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<script>
+{
+const SL='<a href="https://apps.apple.com/app/id6829129449">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.guris.towermaker">Google Play</a>';
+const XL='<a href="https://x.com/guris_studio">X @guris_studio</a>';
+const T={
+ko:{bar:"타워 메이커 프레스킷",title:"타워 메이커: 방치형 고층 빌딩",sub:"1층 빵집 하나에서 구름 위 200층까지. 1인 개발 방치형 빌딩 게임.",date:"12월 19일 App Store 출시",zip:"전체 자료 받기",mvbtn:"주제가 MV 보기",zipnote:"ZIP 안에는 아이콘, 키아트, 겨울 축제 이미지, 그리고 한국어·영어·일본어 대표 이미지와 스크린샷 8장이 들어 있습니다.",factsH:"한눈에",aboutH:"게임 소개",shotsH:"스크린샷",shotsNote:"1080×1920. 누르면 크게 보고, 아래 버튼으로 받을 수 있습니다. 언어를 바꾸면 스크린샷 글자도 바뀝니다.",artH:"아이콘·아트",vidH:"영상",mvT:"주제가 실사 MV 「세계 최고의 빌딩」",mvS:"12월 10일 20시(한국 시간) 유튜브 프리미어",tzT:"티저 영상",cpH:"시청자 선물 쿠폰",cpP:"영상 설명란이나 고정 댓글에 넣어 주시면 시청자분들께 선물이 됩니다.",copy:"복사",cpR:"다이아 100개 · 2027년 3월 31일까지",cpS:"출시 후 첫 업데이트부터 게임의 설정 → '쿠폰 입력'에서 쓸 수 있습니다. 계정마다 한 번.",evH:"출시 기념 '겨울 눈꽃 축제'",evP:"12월 18일부터 1월 17일까지. 거리에 눈꽃 나무와 호떡 가판이 들어서고, 축제 과제 네 개를 모두 채우면 한정 장식 '눈사람 가족'을 받습니다.",use:"이 페이지의 이미지와 영상은 게임 소개 기사·영상·방송에 자유롭게 쓰셔도 됩니다. 잘라 쓰거나 크기를 바꿔도 괜찮습니다.",contact:"문의",save:"받기",copied:"복사했어요",saved:"저장했어요",nodl:"이 화면에서는 받기를 쓸 수 없어요. 이미지를 길게 누르거나 오른쪽 클릭해 저장해 주세요.",declined:"받기를 취소했어요",featAlt:"타워 메이커 대표 이미지: 쌍둥이 비서와 빌딩",evAlt:"겨울 눈꽃 축제 이벤트 이미지",
+facts:[["게임명","타워 메이커: 방치형 고층 빌딩<br>Tower Maker: Idle Skyscraper"],["개발","GuRis Studio (1인 개발, 한국)"],["장르","방치형 시뮬레이션"],["플랫폼","iOS 12월 19일 출시<br>Android 사전 등록 중"],["가격","기본 무료 (인앱 구매 있음)"],["언어","11개: 한국어, English, 日本語, 中文(繁體), Deutsch, Français, Español, Português, Bahasa Indonesia, Tiếng Việt, ไทย"],["스토어",SL],["SNS",XL]],
+about:["『타워 메이커』는 1층 빵집 하나에서 시작해 구름 위 200층까지 빌딩을 올리는 게임입니다. 20층마다 오피스, 호텔, 미디어, 테크 캠퍼스, 스카이 다이닝, 항공우주 같은 새 구역이 열리고, 꼭대기에서는 상량식 불꽃놀이와 펜트하우스가 기다립니다.","매니저가 층을 돌며 손님을 맞고 돈을 걷기 때문에 게임을 꺼 둔 동안에도 빌딩이 자랍니다."],
+feats:[["쌍둥이 비서 하나·하준","둘 중 한 명을 골라 함께합니다. 음성 대사, 출근 브리핑, 오늘의 운세, 옷 갈아입기까지."],["메가 시설과 지하 세계","4~5층 높이의 수족관·동물원·정원, 지하 상가와 주차장, 지하철, 하이퍼루프."],["살아 있는 빌딩","러시아워 엘리베이터 배차, 스카이다이빙 쇼, 드론 택배, 계단 오르기 대회, 소방 훈련, 정전 복구."],["6개 도시","서울에서 시작해 부산, 도쿄, 싱가포르, 뉴욕, 두바이로."],["성장 타임랩스","빌딩이 올라가는 과정을 다시 보고 공유할 수 있습니다."]],
+arts:[["앱 아이콘","1024×1024 PNG"],["키아트","941×1672 JPG"],["대표 이미지","1024×500 PNG"],["겨울 축제 이미지","1920×1080 JPG"]]},
+en:{bar:"Tower Maker press kit",title:"Tower Maker: Idle Skyscraper",sub:"From one bakery to floor 200 above the clouds. A solo-developed idle tower builder.",date:"App Store · December 19",zip:"Download everything",mvbtn:"Watch the theme song MV",zipnote:"The ZIP has the icon, key art, winter festival art, and the feature graphic and 8 screenshots in Korean, English and Japanese.",factsH:"Fact sheet",aboutH:"About the game",shotsH:"Screenshots",shotsNote:"1080×1920. Tap to enlarge, or use the button under each one. Switching language changes the text in the screenshots too.",artH:"Icon and art",vidH:"Videos",mvT:"Theme song live-action MV, \"The World's Best Building\"",mvS:"YouTube premiere, December 10, 8 PM KST",tzT:"Teaser",cpH:"Gift code for your viewers",cpP:"Put it in your video description or a pinned comment as a gift for your viewers.",copy:"Copy",cpR:"100 diamonds · valid until March 31, 2027",cpS:"Enter it under Settings → Coupon code, from the first update after launch. Once per account.",evH:"Launch event: Winter Snowflake Festival",evP:"December 18 to January 17. Snowflake trees line the street, a hotteok stand opens, and players who finish four festival tasks win the limited Snowman Family decoration.",use:"Images and videos on this page may be used freely in articles, videos and streams about the game. Cropping and resizing are fine.",contact:"Contact",save:"Download",copied:"Copied",saved:"Saved",nodl:"Downloads aren't available in this view. Long-press or right-click an image to save it.",declined:"Download cancelled",featAlt:"Tower Maker feature graphic: the twin secretaries and the tower",evAlt:"Winter Snowflake Festival event art",
+facts:[["Title","Tower Maker: Idle Skyscraper"],["Developer","GuRis Studio (solo developer, South Korea)"],["Genre","Idle simulation"],["Platforms","iOS: December 19<br>Android: pre-registration open"],["Price","Free to play (in-app purchases)"],["Languages","11: Korean, English, Japanese, Traditional Chinese, German, French, Spanish, Portuguese, Indonesian, Vietnamese, Thai"],["Stores",SL],["Social",XL]],
+about:["Tower Maker starts with a single bakery on the first floor and climbs all the way to floor 200, above the clouds. A new zone opens every 20 floors (offices, hotels, media, a tech campus, sky dining, aerospace), and a topping-out fireworks show and a penthouse wait at the top.","Managers walk the floors, greet customers and collect the money, so the tower keeps growing while the game is closed."],
+feats:[["Twin secretaries Hana and Hajun","Pick one to work with. Voiced lines, morning briefings, daily fortunes and outfits."],["Giant halls and a world underground","An aquarium, zoo and garden four or five floors tall, plus an underground mall, car park, subway line and hyperloop."],["A building that feels alive","Rush-hour elevator dispatch, skydiving shows, drone deliveries, stair races, fire drills and blackouts."],["Six cities","Start in Seoul, then expand to Busan, Tokyo, Singapore, New York and Dubai."],["Growth time-lapse","Replay your tower going up and share it."]],
+arts:[["App icon","1024×1024 PNG"],["Key art","941×1672 JPG"],["Feature graphic","1024×500 PNG"],["Winter festival art","1920×1080 JPG"]]},
+ja:{bar:"Tower Maker プレスキット",title:"Tower Maker: Idle Skyscraper",sub:"パン屋ひとつから雲の上の200階へ。個人開発の放置系ビル育成ゲーム。",date:"12月19日 App Store配信",zip:"素材をまとめてダウンロード",mvbtn:"主題歌MVを見る",zipnote:"ZIPにはアイコン、キーアート、冬祭り画像と、韓国語・英語・日本語のフィーチャー画像とスクリーンショット8枚が入っています。",factsH:"概要",aboutH:"ゲーム紹介",shotsH:"スクリーンショット",shotsNote:"1080×1920。タップで拡大、下のボタンで保存できます。言語を切り替えるとスクリーンショットの文字も変わります。",artH:"アイコン・アート",vidH:"動画",mvT:"主題歌 実写MV「世界最高のビル」",mvS:"12月10日20時（日本時間）YouTubeプレミア公開",tzT:"ティザー映像",cpH:"視聴者プレゼントコード",cpP:"概要欄や固定コメントでご紹介いただくと、視聴者の皆さまへのプレゼントになります。",copy:"コピー",cpR:"ダイヤ100個 · 2027年3月31日まで",cpS:"配信後最初のアップデートから、ゲーム内の 設定 →「クーポン入力」で使えます。1アカウント1回。",evH:"配信記念「冬の雪祭り」",evP:"12月18日から1月17日まで。通りに雪の花の木とホットク屋台が並び、フェスティバル課題を4つすべてクリアすると限定デコ「雪だるま家族」がもらえます。",use:"このページの画像と動画は、ゲーム紹介の記事・動画・配信で自由にお使いいただけます。トリミングやサイズ変更も可能です。",contact:"お問い合わせ",save:"保存",copied:"コピーしました",saved:"保存しました",nodl:"この画面では保存できません。画像を長押しまたは右クリックして保存してください。",declined:"保存をキャンセルしました",featAlt:"Tower Maker フィーチャー画像：双子の秘書とビル",evAlt:"冬の雪祭り イベント画像",
+facts:[["タイトル","Tower Maker: Idle Skyscraper"],["開発","GuRis Studio（個人開発・韓国）"],["ジャンル","放置系シミュレーション"],["対応機種","iOS：12月19日配信<br>Android：事前登録受付中"],["価格","基本プレイ無料（アプリ内課金あり）"],["言語","11言語：韓国語、英語、日本語、繁体字中国語、ドイツ語、フランス語、スペイン語、ポルトガル語、インドネシア語、ベトナム語、タイ語"],["ストア",SL],["SNS",XL]],
+about:["1階のパン屋ひとつから始めて、雲の上の200階までビルを建てていくゲームです。20階ごとにオフィス、ホテル、メディア、テックキャンパス、スカイダイニング、航空宇宙といった新しいゾーンが開き、最上階では上棟式の花火とペントハウスが待っています。","マネージャーがフロアを回ってお客さんを迎え、売上を集めるので、アプリを閉じている間もビルは成長します。"],
+feats:[["双子の秘書ハナとハジュン","どちらかを選んで一緒にプレイ。ボイス、朝の報告、今日の運勢、着せ替え。"],["メガ施設と地下世界","4〜5階分の水族館・動物園・庭園、地下街、駐車場、地下鉄、ハイパーループ。"],["生きているビル","ラッシュアワーのエレベーター配車、スカイダイビングショー、ドローン配達、階段レース、消防訓練、停電復旧。"],["6つの都市","ソウルから釜山、東京、シンガポール、ニューヨーク、ドバイへ。"],["成長タイムラプス","ビルが建っていく様子を振り返ってシェア。"]],
+arts:[["アプリアイコン","1024×1024 PNG"],["キーアート","941×1672 JPG"],["フィーチャー画像","1024×500 PNG"],["冬祭りイベント画像","1920×1080 JPG"]]}};
+const FL=["1F","40F","80F","120F","200F"];
+const $=s=>document.querySelector(s);
+const webDL={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
+const dlP=(window.claude&&typeof window.claude.use==="function")?window.claude.use("downloads").then(d=>d||webDL).catch(()=>webDL):Promise.resolve(webDL);
+let lang="ko",lbFile=null,toastH=0;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastH);toastH=setTimeout(()=>t.classList.remove("on"),2800)}
+async function save(path,name){
+  const d=await dlP;
+  if(!d){toast(T[lang].nodl);return}
+  try{const r=await fetch(path);if(!r.ok)throw {code:"x"};const b=await r.blob();await d.save({filename:name,data:b});toast(T[lang].saved)}
+  catch(e){toast(e&&e.code==="declined"?T[lang].declined:T[lang].nodl)}
+}
+function render(){
+  const t=T[lang];
+  document.documentElement.lang=lang;
+  document.title=t.bar;
+  document.querySelectorAll("[data-k]").forEach(el=>{const v=t[el.dataset.k];if(typeof v==="string")el.textContent=v});
+  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===lang)));
+  const fi=$("#featImg");fi.src="img/feature_"+lang+"_s.jpg";fi.alt=t.featAlt;
+  $("#evImg").alt=t.evAlt;
+  $("#factsList").innerHTML=t.facts.map(([k,v])=>"<dt>"+k+"</dt><dd>"+v+"</dd>").join("");
+  $("#aboutText").innerHTML=t.about.map(p=>"<p>"+p+"</p>").join("");
+  $("#featList").innerHTML=t.feats.map(([h,p],i)=>'<li data-f="'+FL[i]+'"><b>'+h+"</b>"+p+"</li>").join("");
+  $("#gal").innerHTML=[1,2,3,4,5,6,7,8].map(i=>{const n=String(i).padStart(2,"0"),full="shots/"+lang+"/phone_"+n+".jpg",nm="TowerMaker_"+lang+"_screenshot_"+n+".jpg";return '<div class="cell"><button class="shot" type="button" data-full="'+full+'" data-name="'+nm+'"><img loading="lazy" src="thumb/'+lang+"/phone_"+n+'.jpg" alt="'+t.shotsH+" "+i+'"></button><button class="dl" type="button" data-dl="'+full+'" data-name="'+nm+'">'+t.save+" "+n+"</button></div>"}).join("");
+  const A=[["img/icon_256.png","img/icon_1024.png","TowerMaker_icon_1024.png","contain"],["img/keyart_s.jpg","img/keyart.jpg","TowerMaker_keyart_941x1672.jpg","tall"],["img/feature_"+lang+"_s.jpg","img/feature_"+lang+".png","TowerMaker_feature_"+lang+"_1024x500.png","wide"],["img/event_winter_s.jpg","img/event_winter.jpg","TowerMaker_winter_festival_1920x1080.jpg",""]];
+  $("#arts").innerHTML=A.map(([s,f,n,c],i)=>'<div class="art"><div class="pic '+c+'"><img loading="lazy" src="'+s+'" alt="'+t.arts[i][0]+'"></div><div class="meta"><div><h3>'+t.arts[i][0]+"</h3><span>"+t.arts[i][1]+'</span></div><button class="dl" type="button" data-dl="'+f+'" data-name="'+n+'">'+t.save+"</button></div></div>").join("");
+}
+function closeLb(){$("#lb").classList.remove("on")}
+document.addEventListener("click",e=>{
+  const l=e.target.closest(".langs button");
+  if(l){lang=l.dataset.l;try{localStorage.setItem("pk_lang",lang)}catch(_){}render();return}
+  const s=e.target.closest(".shot");
+  if(s){lbFile=[s.dataset.full,s.dataset.name];const im=$("#lbImg");im.src=s.dataset.full;im.alt=s.querySelector("img").alt;$("#lb").classList.add("on");$("#lbX").focus();return}
+  const d=e.target.closest("[data-dl]");
+  if(d){save(d.dataset.dl,d.dataset.name)}
+});
+let zipping=false;
+$("#zipBtn").addEventListener("click",async()=>{
+  if(zipping)return;
+  const d=await dlP;
+  if(!d||!window.JSZip){toast(T[lang].nodl);return}
+  zipping=true;
+  const sz=$("#zipSize"),R="TowerMaker_presskit/";
+  const L=[["img/icon_1024.png",R+"icon_1024.png"],["img/keyart.jpg",R+"keyart_941x1672.jpg"],["img/event_winter.jpg",R+"winter_festival_1920x1080.jpg"]];
+  ["ko","en","ja"].forEach(k=>{L.push(["img/feature_"+k+".png",R+k+"/feature_1024x500.png"]);for(let i=1;i<=8;i++){const n=String(i).padStart(2,"0");L.push(["shots/"+k+"/phone_"+n+".jpg",R+k+"/screenshot_"+n+"_1080x1920.jpg"])}});
+  try{
+    const z=new JSZip();let done=0;
+    for(const [src,dst] of L){const r=await fetch(src);if(!r.ok)throw {code:"x"};z.file(dst,await r.blob());done++;sz.textContent=done+" / "+L.length}
+    const blob=await z.generateAsync({type:"blob",compression:"STORE"});
+    sz.textContent="ZIP 13 MB";
+    await d.save({filename:"TowerMaker_presskit.zip",data:blob});toast(T[lang].saved);
+  }catch(e){sz.textContent="ZIP 13 MB";toast(e&&e.code==="declined"?T[lang].declined:T[lang].nodl)}
+  zipping=false;
+});
+$("#lbDl").addEventListener("click",()=>{if(lbFile)save(lbFile[0],lbFile[1])});
+$("#lbX").addEventListener("click",closeLb);
+$("#lb").addEventListener("click",e=>{if(e.target.id==="lb")closeLb()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
+$("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("GANGNAM100");toast(T[lang].copied)}catch(_){toast("GANGNAM100")}});
+const gal=$("#gal");
+function step(dir){const c=gal.querySelector(".cell");gal.scrollBy({left:dir*((c?c.offsetWidth:220)+16),behavior:"smooth"})}
+$("#gp").addEventListener("click",()=>step(-1));
+$("#gn").addEventListener("click",()=>step(1));
+gal.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}if(e.key==="ArrowRight"){e.preventDefault();step(1)}});
+let pref=null;try{pref=localStorage.getItem("pk_lang")}catch(_){}
+const nl=(navigator.language||"ko").slice(0,2);
+lang=pref&&T[pref]?pref:(T[nl]?nl:"en");
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>세계 최고의 빌딩 키우기 · Tower Maker</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Tower Maker: Idle Skyscraper · 세계 최고의 빌딩 키우기">
+<meta property="og:description" content="1층 빵집에서 구름 위 200층까지. iOS 12/19 출시 · Google Play 사전 등록 중 · 쿠폰 PREREG200">
+<meta property="og:image" content="https://guris.kr/assets/tower/og_ko.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000103">
+<link rel="icon" href="../assets/tower/icon.png">
+<style>
+  :root{--ink:#0c0f1f;--paper:#fffaf0;--lamp:#ffc94a}
+  *{box-sizing:border-box;margin:0}
+  body{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:linear-gradient(#16245e,#f39a6b 70%,#83d5f7);color:var(--paper);font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;text-align:center}
+  .card{width:min(420px,100%);background:var(--paper);color:var(--ink);padding:28px 22px;box-shadow:8px 8px 0 var(--lamp),8px 8px 0 3px #000}
+  img{width:96px;height:96px;border-radius:22px;box-shadow:0 0 0 3px #000;display:block;margin:0 auto 14px}
+  h1{font-size:22px;line-height:1.3}
+  p{font-size:14px;opacity:.7;margin-top:6px}
+  a{display:block;margin-top:12px;padding:14px;font-weight:700;text-decoration:none;background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--lamp)}
+  a.hot{background:var(--lamp);color:var(--ink);box-shadow:3px 3px 0 #000}
+  a.home{background:none;color:var(--ink);box-shadow:none;font-weight:500;font-size:14px;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="../assets/tower/icon.png" alt="">
+  <h1 id="h">세계 최고의 빌딩 키우기</h1>
+  <p>Tower Maker: Idle Skyscraper</p>
+  <a class="hot" id="as" href="https://apps.apple.com/app/id6829129449">App Store</a>
+  <a id="gp" href="https://play.google.com/store/apps/details?id=com.guris.towermaker">Google Play</a>
+  <a class="home" id="home" href="../">guris.kr</a>
+</div>
+<script>
+/* guris.kr/tower/?s=x  → iPhone/iPad: App Store, Android: Google Play (utm_source=s), 그 밖: 이 카드 */
+(function () {
+  const q = new URLSearchParams(location.search), src = (q.get('s') || 'guris_link').replace(/[^\w-]/g, '').slice(0, 40);
+  const hl = (navigator.language || 'en').slice(0, 2);
+  const gp = 'https://play.google.com/store/apps/details?id=com.guris.towermaker&hl=' + hl + '&referrer=utm_source%3D' + src;
+  const as = 'https://apps.apple.com/app/id6829129449';
+  document.getElementById('gp').href = gp;
+  document.getElementById('home').href = '../?lang=' + (['ko', 'en', 'ja'].includes(hl) ? hl : 'en') + '#games';
+  if (hl === 'ja') document.getElementById('h').textContent = '世界一のビルを育てよう';
+  else if (hl !== 'ko') document.getElementById('h').textContent = 'Tower Maker';
+  const ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/i.test(ua);
+  if (ios) location.replace(as); else if (android) location.replace(gp);
+})();
+</script>
+</body>
+</html>

@@ -3,428 +3,384 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GuRis — 구름 위 200층부터 지하 노역소까지</title>
-<meta name="description" content="GuRis는 혼자서 기획하고, 그리고, 만들어 출시하는 1인 게임 스튜디오입니다. 시바트럭, 지하노역소, 잘 자 바다야, 세계 최고의 빌딩 키우기.">
-<meta property="og:title" content="GuRis — 구름 위 200층부터 지하 노역소까지">
-<meta property="og:description" content="1인 게임 스튜디오 GuRis의 게임을 구경하고 받아 보세요.">
-<meta property="og:image" content="https://guris.kr/assets/shots/shiba.png">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<title>GuRis — 1인 게임 스튜디오</title>
+<meta name="description" content="1인 게임 스튜디오 GuRis. 신작 「세계 최고의 빌딩 키우기 (Tower Maker)」 12월 19일 출시, 사전등록 중. 잘 자 바다야, 시바트럭, 지하노역소.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://guris.kr/">
+<meta property="og:title" content="GuRis — 신작 「세계 최고의 빌딩 키우기」 12/19 출시">
+<meta property="og:description" content="1층 빵집에서 구름 위 200층까지. 사전등록하고 쿠폰 PREREG200으로 다이아 200개를 받으세요.">
+<meta property="og:image" content="https://guris.kr/assets/tower/og_ko.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@guris_studio">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315161a'/%3E%3Crect x='19' y='7' width='6' height='6' rx='1.5' fill='%23ff5a3c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-jp-dynamic-subset.css">
 <style>
   :root{
-    --space:#000103; --dusk:#16245e; --sunset:#f39a6b; --day:#83d5f7; --haze:#d7eaf3;
-    --night:#0c152d; --deep:#081838; --rock:#37232a; --bed:#0d0a0e;
-    --moon:#f6f0c8; --lamp:#ffc94a; --ink:#0c0f1f; --paper:#fffaf0;
-    --px:'Galmuri11','Galmuri9',monospace; --body:'Pretendard',system-ui,sans-serif;
+    --bg:#f7f6f2; --card:#fff; --ink:#15161a; --sub:#6b6d75; --line:#e4e2dc; --accent:#ff5a3c; --ok:#1f9d55;
+    --font:'Pretendard','Pretendard JP Variable',system-ui,-apple-system,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:var(--body);color:var(--paper);background:var(--space);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-  img,video{display:block;max-width:100%;height:auto}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  html[lang=ja] body{line-break:strict}
+  img{display:block;max-width:100%;height:auto}
   a{color:inherit}
-  .px{image-rendering:pixelated;image-rendering:crisp-edges}
-  :focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .w{max-width:760px;margin:0 auto;padding:0 20px}
 
-  /* ---------- 상단 ---------- */
-  .top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,40px);pointer-events:none}
-  .top>*{pointer-events:auto}
-  .brand{font-family:var(--px);font-size:20px;text-decoration:none;text-shadow:2px 2px 0 #000}
-  .top nav{display:flex;gap:6px;align-items:center}
-  .top nav a{font-size:14px;font-weight:600;text-decoration:none;padding:8px 12px;text-shadow:0 1px 3px rgba(0,0,0,.7)}
-  .top nav a.get{font-family:var(--px);background:var(--lamp);color:var(--ink);text-shadow:none;box-shadow:3px 3px 0 #000}
-  .top nav a.get:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #000}
+  /* 상단 */
+  .top{position:sticky;top:0;z-index:20;background:rgba(247,246,242,.9);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
+  .top.line{border-color:var(--line)}
+  .top .w{display:flex;align-items:center;justify-content:space-between;height:56px}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+  .brand i{width:22px;height:22px;border-radius:6px;background:var(--ink);position:relative}
+  .brand i::after{content:'';position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:2px;background:var(--accent)}
+  .langs{display:flex;gap:2px}
+  .langs button{font-size:13px;font-weight:600;padding:6px 9px;border-radius:8px;color:var(--sub)}
+  .langs button[aria-pressed=true]{background:var(--ink);color:#fff}
 
-  /* ---------- 고도계 ---------- */
-  .gauge{position:fixed;right:clamp(10px,2.4vw,30px);top:50%;transform:translateY(-50%);z-index:25;height:min(62vh,520px);width:120px;font-family:var(--px)}
-  .gauge .rail{position:absolute;right:6px;top:0;bottom:0;width:4px;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.75) 0 4px,transparent 4px 10px)}
-  .gauge a{position:absolute;right:20px;transform:translateY(-50%);font-size:11px;text-decoration:none;white-space:nowrap;opacity:.6;text-shadow:1px 1px 0 #000}
-  .gauge a::after{content:"";position:absolute;right:-18px;top:50%;width:12px;height:4px;margin-top:-2px;background:#fff}
-  .gauge a[aria-current="true"]{opacity:1;color:var(--lamp)}
-  .gauge a[aria-current="true"]::after{background:var(--lamp)}
-  .car{position:absolute;right:-4px;transform:translateY(-50%);background:var(--lamp);color:var(--ink);font-size:13px;padding:5px 8px;box-shadow:3px 3px 0 #000;white-space:nowrap;min-width:92px;text-align:center}
+  /* 소개 */
+  .hero{padding:44px 0 28px}
+  .hero h1{font-size:clamp(26px,5vw,36px);line-height:1.3;letter-spacing:-.025em;font-weight:800;word-break:keep-all}
+  .hero p{color:var(--sub);margin-top:8px;word-break:keep-all}
 
-  /* ---------- 구역 공통 ---------- */
-  .zone{position:relative;min-height:100vh;padding:clamp(96px,14vh,150px) clamp(20px,6vw,90px) clamp(80px,12vh,130px);padding-right:clamp(20px,13vw,190px);display:flex;align-items:center;isolation:isolate}
-  .zone>.art{position:absolute;inset:0;z-index:-1;background-repeat:repeat-x;background-position:center bottom;background-size:auto 100%;
-    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 84%,transparent 100%)}
-  .zone>.shade{position:absolute;inset:0;z-index:-1}
-  .wrap{width:100%;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
-  .copy h2,.hero h1,#get h2{word-spacing:-.22em}
-  .copy h2{font-family:var(--px);font-weight:700;font-size:clamp(30px,4.6vw,58px);line-height:1.25;letter-spacing:-.01em;text-shadow:4px 4px 0 rgba(0,0,0,.55);word-break:keep-all}
-  .copy .name{font-family:var(--px);font-size:clamp(15px,1.5vw,18px);display:flex;gap:10px;align-items:center;margin-bottom:18px}
-  .chip{font-size:12px;padding:3px 8px;background:var(--paper);color:var(--ink)}
-  .chip.live{background:#4be38a}
-  .copy p{font-size:clamp(16px,1.35vw,18px);max-width:34em;margin-top:20px;text-shadow:0 1px 6px rgba(0,0,0,.6);word-break:keep-all}
-  .copy ul{list-style:none;margin-top:18px;max-width:34em}
-  .copy li{font-size:15px;padding:8px 0 8px 22px;position:relative;border-top:1px solid rgba(255,255,255,.22);text-shadow:0 1px 6px rgba(0,0,0,.6);word-break:keep-all}
-  .copy li::before{content:"";position:absolute;left:2px;top:17px;width:8px;height:8px;background:var(--lamp)}
-  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-  .btn{font-family:var(--px);font-size:15px;text-decoration:none;padding:13px 18px;background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 #000;transition:transform .12s,box-shadow .12s}
-  .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
-  .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
-  .btn.hot{background:var(--lamp)}
-  .btn.ghost{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 2px var(--paper)}
-  .soon{font-family:var(--px);font-size:14px;padding:13px 18px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+  /* 신작 */
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .feat .pic{position:relative;aspect-ratio:1024/500;background:#3a8fe0}
+  .feat .pic img{width:100%;height:100%;object-fit:cover}
+  .feat .tag{position:absolute;left:12px;top:12px;font-size:12px;font-weight:700;background:var(--accent);color:#fff;padding:4px 10px;border-radius:99px}
+  .feat .txt{padding:18px 20px 20px}
+  .feat .when{font-size:13px;font-weight:600;color:var(--accent)}
+  .feat h2{font-size:22px;line-height:1.35;letter-spacing:-.02em;margin-top:2px;word-break:keep-all}
+  .feat .sub{font-size:13px;color:var(--sub)}
+  .feat p{margin-top:10px;font-size:15px;word-break:keep-all}
+  .coupon{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:12px;padding:10px 12px;border:1px dashed #d6d3ca;border-radius:12px;font-size:13px;color:var(--sub)}
+  .coupon b{font-size:16px;color:var(--ink);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+  .coupon button{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--ink);color:#fff}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .b{display:inline-flex;align-items:center;font-size:14px;font-weight:700;text-decoration:none;padding:10px 16px;border-radius:12px;background:var(--ink);color:#fff;white-space:nowrap}
+  .b.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+  .b:hover{opacity:.88}
 
-  /* 스크린샷 줄 */
-  .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 16px;scrollbar-width:thin;scrollbar-color:var(--lamp) transparent}
-  .strip img{height:clamp(300px,52vh,470px);width:auto;flex:none;scroll-snap-align:start;box-shadow:6px 6px 0 rgba(0,0,0,.6)}
-  .media{min-width:0}
-  .frame{box-shadow:0 0 0 4px #000,10px 10px 0 4px rgba(0,0,0,.55);background:#000}
-  .frame img{width:100%}
+  /* 게임 목록 */
+  section{padding-top:40px}
+  .grp>h2{font-size:14px;font-weight:700;color:var(--sub);margin:0 0 10px;display:flex;gap:6px}
+  .grp+.grp{margin-top:28px}
+  .list{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .list>li+li{border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px}
+  .row .ic{width:56px;height:56px;border-radius:13px;overflow:hidden;background:#eee;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+  .row .ic img{width:100%;height:100%;object-fit:cover}
+  .row .ic.q{display:grid;place-items:center;font-weight:800;font-size:22px;color:var(--sub);background:repeating-linear-gradient(45deg,#f0eee8 0 6px,#e8e5de 6px 12px)}
+  .row b{display:block;font-size:16px;line-height:1.3;letter-spacing:-.01em;word-break:keep-all}
+  .row span{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+  .row .new{display:inline;font-size:11px;font-weight:700;color:var(--accent);margin-left:6px}
+  .row .go{display:flex;gap:6px}
+  .row .go a{font-size:12.5px;font-weight:700;text-decoration:none;padding:7px 11px;border-radius:99px;background:#f0eee8;white-space:nowrap}
+  .row .go a:hover{background:var(--ink);color:#fff}
+  details.g>summary{list-style:none;cursor:pointer}
+  details.g>summary::-webkit-details-marker{display:none}
+  .more{font-size:12px;color:var(--sub);display:inline-flex;align-items:center;gap:3px;margin-top:3px}
+  .more::after{content:'⌄';font-size:14px;line-height:1;transition:transform .15s}
+  details[open] .more::after{transform:rotate(180deg)}
+  .det{padding:2px 14px 16px 82px}
+  .det h3{font-size:15px;letter-spacing:-.01em;word-break:keep-all}
+  .det p{font-size:14px;color:#3a3c43;margin-top:4px;word-break:keep-all}
+  .det ul{margin:8px 0 0 18px;font-size:14px;color:#3a3c43}
+  .shots{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:12px;padding-bottom:6px;scrollbar-width:thin}
+  .shots img{height:220px;width:auto;border-radius:10px;scroll-snap-align:start;flex:none;background:#eee}
+  .shots.land img{height:150px}
+  .det .btns{margin-top:12px}
+  .det .b{font-size:13px;padding:8px 13px}
+  .old summary.h{font-size:14px;font-weight:700;color:var(--sub);cursor:pointer;list-style:none;display:flex;gap:6px;align-items:center;margin-bottom:10px}
+  .old summary.h::-webkit-details-marker{display:none}
+  .old summary.h::after{content:'⌄';transition:transform .15s}
+  .old[open] summary.h::after{transform:rotate(180deg)}
 
-  /* ---------- 0. 우주 ---------- */
-  #top{background:linear-gradient(to bottom,var(--space) 0,var(--space) 62%,var(--dusk) 100%);padding-right:clamp(20px,6vw,90px);text-align:center;justify-content:center}
-  #stars{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-  .hero{max-width:900px}
-  .hero .logo{width:min(600px,84vw);margin:0 auto}
-  .hero h1{font-family:var(--px);font-weight:700;font-size:clamp(28px,5.2vw,62px);line-height:1.3;margin-top:clamp(28px,5vh,52px);word-break:keep-all}
-  .hero p{font-size:clamp(16px,1.6vw,20px);margin:18px auto 0;max-width:30em;opacity:.9;word-break:keep-all}
-  .hero .cta{justify-content:center}
-  .down{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-family:var(--px);font-size:13px;opacity:.75;animation:bob 1.6s steps(2) infinite}
-  @keyframes bob{50%{transform:translate(-50%,6px)}}
+  /* 연락 */
+  .contact p{color:var(--sub);font-size:15px;margin-top:4px;word-break:keep-all}
+  .contact h2{font-size:20px;letter-spacing:-.02em}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .links a{font-size:14px;font-weight:600;text-decoration:none;padding:8px 13px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+  .links a.press{background:var(--ink);color:#fff;border-color:var(--ink)}
+  footer{padding:40px 0 48px;font-size:12.5px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 16px}
+  footer a{text-decoration:none}
 
-  /* ---------- 1. 빌딩 ---------- */
-  #building{background:linear-gradient(to bottom,var(--dusk) 0,#5a3f86 30%,var(--sunset) 72%,var(--day) 100%)}
-  .phone{width:min(270px,62vw);aspect-ratio:886/1920;border:8px solid #0a0d1c;border-radius:34px;overflow:hidden;background:#0d1530;box-shadow:10px 12px 0 rgba(0,0,0,.45);flex:none}
-  .phone video{width:100%;height:100%;object-fit:cover}
-  .duo{display:flex;gap:18px;align-items:center}
-  .duo .strip{flex:1;min-width:0}
-  .cloud{position:absolute;z-index:-1;width:120px;height:20px;background:#fff;opacity:.45;box-shadow:20px -12px 0 #fff,52px -20px 0 #fff,84px -10px 0 #fff;animation:drift linear infinite}
-  @keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(120vw)}}
+  /* MV */
+  dialog#mv{border:0;padding:0;background:#000;width:min(960px,94vw);border-radius:14px;overflow:hidden;color:#fff;margin:auto}
+  dialog#mv::backdrop{background:rgba(0,0,0,.8)}
+  #mv .bar{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 14px;font-size:14px}
+  #mv .bar button{font-size:13px;padding:6px 10px}
+  #mv .vid{aspect-ratio:16/9}
+  #mv iframe{width:100%;height:100%;border:0;display:block}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:40;background:var(--ink);color:#fff;font-size:14px;padding:10px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:.2s}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
 
-  /* ---------- 2. 시바트럭 ---------- */
-  #shiba{background:linear-gradient(to bottom,var(--day) 0,var(--day) 20%,var(--haze) 80%,#4a4e63 100%);color:var(--ink)}
-  #shiba>.art{background-image:url(assets/bg_shiba.png);opacity:.6}
-  #shiba>.shade{background:linear-gradient(90deg,rgba(215,234,243,.85) 0,rgba(215,234,243,.5) 45%,transparent 75%)}
-  #shiba .copy h2{color:#fff;text-shadow:4px 4px 0 #1b2140}
-  #shiba .copy p,#shiba .copy li{text-shadow:none;font-weight:500}
-  #shiba .copy li{border-color:rgba(12,15,31,.25)}
-  #shiba .copy li::before{background:#e0782a}
-  .road{position:relative;height:70px;margin-top:18px;background:#4a4e55;box-shadow:0 0 0 4px #000,10px 10px 0 4px rgba(0,0,0,.55);overflow:hidden}
-  .road::before{content:"";position:absolute;left:0;right:0;top:34px;height:6px;background:repeating-linear-gradient(90deg,#f2d200 0 40px,transparent 40px 80px);animation:lane .5s linear infinite}
-  @keyframes lane{to{transform:translateX(-80px)}}
-  .road::before{width:calc(100% + 80px)}
-  .road .truck{position:absolute;left:14%;bottom:8px;width:111px;animation:rumble .25s steps(2) infinite}
-  @keyframes rumble{50%{transform:translateY(-3px)}}
-
-  /* ---------- 3. 바다 ---------- */
-  #sea{background:linear-gradient(to bottom,#4a4e63 0,var(--night) 22%,var(--deep) 100%)}
-  #sea>.art{background-image:url(assets/bg_sea.png)}
-  #sea>.shade{background:linear-gradient(90deg,rgba(8,16,44,.82) 0,rgba(8,16,44,.35) 55%,transparent 100%)}
-  #sea .copy h2{color:var(--moon)}
-  .whale{position:absolute;z-index:-1;bottom:17%;left:0;width:218px;opacity:.9;animation:swim 46s linear infinite}
-  @keyframes swim{from{transform:translateX(-240px)}to{transform:translateX(105vw)}}
-
-  /* ---------- 4. 지하 ---------- */
-  #mine{background:linear-gradient(to bottom,var(--deep) 0,var(--rock) 20%,#141016 100%)}
-  #mine>.art{background-image:url(assets/bg_mine.png);opacity:.8}
-  #mine>.shade{background:radial-gradient(ellipse at 30% 50%,transparent 0,rgba(6,3,2,.72) 78%)}
-  #mine .copy h2{color:var(--lamp)}
-  .debt{font-family:var(--px);margin-top:22px;display:inline-block;background:#1a0808;box-shadow:0 0 0 3px #000;padding:10px 14px}
-  .debt span{display:block;font-size:12px;color:#ff9a9a}
-  .debt b{font-size:clamp(20px,2.4vw,28px);color:#ff3b3b;font-variant-numeric:tabular-nums}
-  .walker{position:absolute;right:10px;bottom:-14px;width:23px;height:25px;background:url(assets/game/ug_hero.png) 0 0/161px 25px;transform:scale(4);transform-origin:right bottom;animation:walk .8s steps(7) infinite}
-  @keyframes walk{to{background-position:-161px 0}}
-  .mineframe{position:relative}
-
-  /* ---------- 5. 바닥 ---------- */
-  #get{background:linear-gradient(to bottom,#141016 0,var(--bed) 30%,#000 100%);display:block;min-height:auto;padding-bottom:60px}
-  #get h2{font-family:var(--px);font-size:clamp(28px,4vw,48px);line-height:1.3;max-width:1180px;margin:0 auto 34px;word-break:keep-all}
-  .shelf{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-  .box{background:var(--paper);color:var(--ink);box-shadow:8px 8px 0 var(--lamp);display:grid;grid-template-columns:150px 1fr}
-  .box img{width:100%;height:100%;object-fit:cover}
-  .box div{padding:20px}
-  .box h3{font-family:var(--px);font-size:22px}
-  .box p{font-size:14px;margin:6px 0 16px}
-  .box .cta{margin-top:0;gap:10px}
-  .box .btn{font-size:13px;padding:10px 12px;background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--lamp)}
-  .contact{max-width:1180px;margin:72px auto 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;border-top:2px solid rgba(255,255,255,.25);padding-top:34px}
-  .contact h3{font-family:var(--px);font-size:22px;margin-bottom:10px}
-  .contact p{font-size:15px;opacity:.85;max-width:30em;word-break:keep-all}
-  .links{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
-  .links a{font-family:var(--px);font-size:14px;text-decoration:none;padding:10px 14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
-  .links a:hover{background:var(--paper);color:var(--ink)}
-  footer{max-width:1180px;margin:56px auto 0;font-size:13px;opacity:.55}
-
-  @media (max-width:900px){
-    .wrap,.contact{grid-template-columns:1fr}
-    .zone{padding-right:clamp(20px,6vw,90px)}
-    .gauge{top:60px;right:12px;transform:none;height:auto;width:auto}
-    .gauge .rail,.gauge a{display:none}
-    .car{position:static;transform:none;display:block;font-size:12px;min-width:0}
-    .top nav a:not(.get){display:none}
-    .shelf{grid-template-columns:1fr}
-    .box{grid-template-columns:110px 1fr}
-    .duo{flex-direction:column;align-items:flex-start}
-    .duo .strip{width:100%}
-    .phone{width:min(230px,60vw)}
+  @media (max-width:560px){
+    .w{padding:0 14px}
+    .hero{padding:30px 0 20px}
+    .row{grid-template-columns:52px minmax(0,1fr);padding:12px}
+    .row .ic{width:52px;height:52px;grid-row:span 2}
+    .row .go{grid-column:2}
+    .det{padding:0 12px 14px}
+    .shots img{height:200px}
   }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    .cloud,.whale,.walker,.road::before,.road .truck,.down{animation:none}
-  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<header class="top">
-  <a class="brand" href="#top">GuRis</a>
-  <nav>
-    <a href="#building">게임</a>
-    <a href="#contact">연락</a>
-    <a class="get" href="#get">게임 받기</a>
-  </nav>
+<header class="top" id="hdr">
+  <div class="w">
+    <a class="brand" href="#"><i aria-hidden="true"></i>GuRis</a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-l="ko" aria-pressed="true">KO</button>
+      <button type="button" data-l="en" aria-pressed="false">EN</button>
+      <button type="button" data-l="ja" aria-pressed="false">JA</button>
+    </div>
+  </div>
 </header>
 
-<aside class="gauge" aria-label="현재 위치">
-  <div class="rail"></div>
-  <div class="car" id="car">고도 12,000m</div>
-</aside>
-
-<main>
-<section class="zone" id="top" data-g="space" data-label="우주">
-  <canvas id="stars" aria-hidden="true"></canvas>
+<main class="w">
   <div class="hero">
-    <img class="logo px" src="assets/game/guris_logo.png" width="120" height="49" alt="GuRis">
-    <h1>구름 위 200층부터<br>지하 노역소까지</h1>
-    <p>GuRis는 혼자서 기획하고, 그리고, 만들어 출시하는 1인 게임 스튜디오입니다. 아래로 내려가며 네 개의 세계를 구경해 보세요.</p>
-    <div class="cta">
-      <a class="btn hot" href="#get">지금 받을 수 있는 게임</a>
-      <a class="btn ghost" href="#building">내려가며 구경하기</a>
-    </div>
-  </div>
-  <div class="down" aria-hidden="true">▼ 스크롤</div>
-</section>
-
-<section class="zone" id="building" data-g="floor" data-label="200층">
-  <i class="cloud" style="top:7%;animation-duration:70s"></i>
-  <i class="cloud" style="top:84%;animation-duration:95s;animation-delay:-40s;transform-origin:left;scale:.7"></i>
-  <div class="wrap">
-    <div class="copy">
-      <div class="name">세계 최고의 빌딩 키우기 <span class="chip">개발 중</span></div>
-      <h2>1층 빵집에서 구름 위 200층까지</h2>
-      <p>매장을 들이고, 매니저를 고용하고, 엘리베이터로 손님을 위층으로 실어 나르세요. 게임을 꺼 둔 사이에도 돈이 쌓이고 빌딩은 높아집니다.</p>
-      <ul>
-        <li>20층마다 열리는 새 구역, 오피스 타운부터 우주 항공까지</li>
-        <li>서울, 부산, 도쿄, 싱가포르, 뉴욕, 두바이 6개 도시</li>
-        <li>랭킹에서 다른 건물주의 빌딩을 실제 모습 그대로 구경</li>
-      </ul>
-      <div class="cta"><span class="soon">iOS · Android 출시 준비 중</span></div>
-    </div>
-    <div class="media duo">
-      <div class="phone"><video src="assets/shots/building/trailer.mp4" poster="assets/shots/building/poster.jpg" muted loop playsinline preload="none" aria-label="세계 최고의 빌딩 키우기 플레이 영상"></video></div>
-      <div class="strip" tabindex="0" aria-label="스크린샷">
-        <img src="assets/shots/building/phone_01.webp" alt="구름 위 200층까지" loading="lazy">
-        <img src="assets/shots/building/phone_04.webp" alt="서울에서 두바이까지" loading="lazy">
-        <img src="assets/shots/building/phone_05.webp" alt="밤이 되면 불이 켜지는 도시" loading="lazy">
-        <img src="assets/shots/building/phone_02.webp" alt="매니저가 알아서 척척" loading="lazy">
-        <img src="assets/shots/building/phone_03.webp" alt="20층마다 새 구역" loading="lazy">
-        <img src="assets/shots/building/phone_06.webp" alt="다른 건물주의 빌딩 구경" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="zone" id="shiba" data-g="ground" data-label="지상">
-  <div class="art px"></div><div class="shade"></div>
-  <div class="wrap">
-    <div class="copy">
-      <div class="name">시바트럭 <span class="chip live">출시</span></div>
-      <h2>달리고, 쏘고, 살아남아라</h2>
-      <p>강아지 특공대와 군용 지프를 타고 도로를 질주하며 적과 거대 괴수를 물리치는 액션 게임. 달릴 때마다 스킬을 모아 강해지고, 업그레이드와 장비는 다음 판에도 이어집니다.</p>
-      <ul>
-        <li>람보 퍼그, 오토바이 불독, 그리고 드론 부대</li>
-        <li>세계를 누비는 38개 스테이지와 개성 넘치는 괴수 보스 군단</li>
-        <li>매 판 달라지는 강화 3택 1, 자동차 35종 수집</li>
-      </ul>
-      <div class="cta">
-        <a class="btn hot" href="https://apps.apple.com/us/app/shiba-truck/id6787904572" target="_blank" rel="noopener">App Store에서 받기</a>
-        <a class="btn" href="https://play.google.com/store/apps/details?id=com.guris.humvdogslegend2" target="_blank" rel="noopener">Google Play에서 받기</a>
-      </div>
-    </div>
-    <div class="media">
-      <div class="duo">
-        <div class="phone"><video src="assets/shots/shiba/trailer.mp4" poster="assets/shots/shiba/poster.jpg" muted loop playsinline preload="none" aria-label="시바트럭 플레이 영상"></video></div>
-        <div class="strip" tabindex="0" aria-label="스크린샷">
-        <img src="assets/shots/shiba/01_hero.webp" alt="멍멍 특공대, 괴수를 막아라" loading="lazy">
-        <img src="assets/shots/shiba/04_boss.webp" alt="개성 넘치는 보스 군단" loading="lazy">
-        <img src="assets/shots/shiba/02_action.webp" alt="쏘고, 부수고, 너트를 쓸어 담자" loading="lazy">
-        <img src="assets/shots/shiba/05_barrage.webp" alt="쏟아지는 탄막을 피해라" loading="lazy">
-        <img src="assets/shots/shiba/03_pick.webp" alt="매 판 달라지는 강화 3택 1" loading="lazy">
-        <img src="assets/shots/shiba/06_world.webp" alt="세계를 누비는 38개 스테이지" loading="lazy">
-        <img src="assets/shots/shiba/07_garage.webp" alt="자동차 35종 수집" loading="lazy">
-        <img src="assets/shots/shiba/08_research.webp" alt="연구할수록 강해진다" loading="lazy">
-        </div>
-      </div>
-      <div class="road" aria-hidden="true"><img class="truck px" src="assets/game/hd_car.png" width="37" height="29" alt=""></div>
-    </div>
-  </div>
-</section>
-
-<section class="zone" id="sea" data-g="depth" data-label="해수면">
-  <div class="art px"></div><div class="shade"></div>
-  <img class="whale px" src="assets/game/ww_whale.png" width="109" height="22" alt="" aria-hidden="true">
-  <div class="wrap">
-    <div class="copy">
-      <div class="name">잘 자, 바다야 <span class="chip">개발 중</span></div>
-      <h2>뗏목 하나로 부산에서 세계의 바다까지</h2>
-      <p>시간에 쫓기지 않는 픽셀 아트 항해 게임. 날씨와 시간대에 따라 달라지는 바다에서 낚시하고, 잠수하고, 뗏목 위의 작은 집을 꾸밉니다.</p>
-      <ul>
-        <li>물고기 37종, 비와 폭풍과 밤바다에만 나오는 희귀 어종</li>
-        <li>도쿄, 시드니, 카이로, 남극까지 실제 항구 26곳</li>
-        <li>50벌 넘는 의상, 고양이·강아지·수달·돌고래 펫</li>
-      </ul>
-      <div class="cta">
-        <a class="btn hot" href="https://apps.apple.com/us/app/water-world-story/id6781494299" target="_blank" rel="noopener">App Store 페이지</a>
-        <a class="btn" href="https://play.google.com/store/apps/details?id=com.guris.waterworld" target="_blank" rel="noopener">Google Play 페이지</a>
-        <a class="btn ghost" href="https://youtube.com/shorts/wFxT0XRtjVQ" target="_blank" rel="noopener">숏츠로 보기</a>
-      </div>
-    </div>
-    <div class="media">
-      <div class="strip" tabindex="0" aria-label="스크린샷">
-        <img src="assets/shots/sea/01_hero_sunset.webp" alt="잘 자, 바다야: 나만의 작은 뗏목" loading="lazy">
-        <img src="assets/shots/sea/10_night.webp" alt="밤바다에 등불이 켜지면" loading="lazy">
-        <img src="assets/shots/sea/02_fishing.webp" alt="낚시" loading="lazy">
-        <img src="assets/shots/sea/03_dive.webp" alt="잠수" loading="lazy">
-        <img src="assets/shots/sea/09_storm.webp" alt="폭풍" loading="lazy">
-        <img src="assets/shots/sea/05_worldmap.webp" alt="세계지도" loading="lazy">
-        <img src="assets/shots/sea/08_decor.webp" alt="뗏목 꾸미기" loading="lazy">
-        <img src="assets/shots/sea/07_wardrobe.webp" alt="옷장" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="zone" id="mine" data-g="base" data-label="지하">
-  <div class="art px"></div><div class="shade"></div>
-  <div class="wrap">
-    <div class="copy">
-      <div class="name">지하노역소 <span class="chip live">출시</span></div>
-      <h2>빚을 갚고 지하에서 탈출하라</h2>
-      <p>큰 빚을 지고 지하 노역소에 끌려온 청년의 이야기. 일해서 빚을 갚는 방치형 게임에 스토리를 얹었습니다. 숨겨진 단서를 모으고 노역소 사람들과 대화하며 탈출로를 찾으세요.</p>
-      <ul>
-        <li>동료들과 함께 캐는 지하 채굴, 모든 것이 모이는 지하 광장</li>
-        <li>거대 바위, 마물광산, 용암 속 보스전과 광산 방어전</li>
-        <li>로켓을 타고 달에서도 채굴, 뗏목을 이어 바다 건너 도시로</li>
-      </ul>
-      <div class="debt"><span>남은 빚</span><b id="debt">₩999,999,999</b></div>
-      <div class="cta">
-        <a class="btn hot" href="https://apps.apple.com/kr/app/id1546968607" target="_blank" rel="noopener">App Store에서 받기</a>
-        <a class="btn" href="https://onelink.to/s9wnc5" target="_blank" rel="noopener">Android에서 받기</a>
-      </div>
-    </div>
-    <div class="media mineframe">
-      <div class="duo">
-        <div class="phone"><video src="assets/shots/mine/trailer.mp4" poster="assets/shots/mine/poster.jpg" muted loop playsinline preload="none" aria-label="지하노역소 플레이 영상"></video></div>
-        <div class="strip" tabindex="0" aria-label="스크린샷">
-        <img src="assets/shots/mine/01_mine.webp" alt="캐고, 모으고, 빚을 갚아라" loading="lazy">
-        <img src="assets/shots/mine/04_lobby.webp" alt="모든 것이 모이는 지하 광장" loading="lazy">
-        <img src="assets/shots/mine/02_boss_stone.webp" alt="거대 바위를 부숴라" loading="lazy">
-        <img src="assets/shots/mine/03_monster_mine.webp" alt="마물광산 보스전" loading="lazy">
-        <img src="assets/shots/mine/05_defence.webp" alt="광산 방어전" loading="lazy">
-        <img src="assets/shots/mine/06_moon.webp" alt="로켓을 타고 달에서도 채굴" loading="lazy">
-        <img src="assets/shots/mine/07_island.webp" alt="바다 건너 도시로" loading="lazy">
-        <img src="assets/shots/mine/08_hell.webp" alt="용암 속 보스" loading="lazy">
-        <img src="assets/shots/mine/09_ant_colony.webp" alt="여왕개미 사냥" loading="lazy">
-        </div>
-      </div>
-      <i class="walker px" aria-hidden="true"></i>
-    </div>
-  </div>
-</section>
-
-<section class="zone" id="get" data-g="floorend" data-label="바닥">
-  <h2>여기가 바닥입니다.<br>이제 직접 해 볼 차례예요.</h2>
-  <div class="shelf">
-    <div class="box">
-      <img class="px" src="assets/shots/shiba.png" alt="">
-      <div>
-        <h3>시바트럭</h3>
-        <p>차량 전투 액션 · 무료</p>
-        <div class="cta">
-          <a class="btn" href="https://apps.apple.com/us/app/shiba-truck/id6787904572" target="_blank" rel="noopener">App Store</a>
-          <a class="btn" href="https://play.google.com/store/apps/details?id=com.guris.humvdogslegend2" target="_blank" rel="noopener">Google Play</a>
-        </div>
-      </div>
-    </div>
-    <div class="box">
-      <img class="px" src="assets/shots/underground.png" alt="">
-      <div>
-        <h3>지하노역소</h3>
-        <p>방치형 스토리 게임 · 무료</p>
-        <div class="cta">
-          <a class="btn" href="https://apps.apple.com/kr/app/id1546968607" target="_blank" rel="noopener">App Store</a>
-          <a class="btn" href="https://onelink.to/s9wnc5" target="_blank" rel="noopener">Android</a>
-        </div>
-      </div>
-    </div>
+    <h1 data-t="hero_h1">혼자서 기획하고, 그리고, 만드는 게임 스튜디오</h1>
+    <p data-t="hero_p">GuRis의 게임을 한곳에 모았어요.</p>
   </div>
 
-  <div class="contact" id="contact">
-    <div>
-      <h3>GuRis에 연락하기</h3>
-      <p>협업, 퍼블리싱, 취재 문의와 게임 피드백 모두 환영합니다.</p>
+  <article class="feat" aria-labelledby="featName">
+    <div class="pic">
+      <img id="launchImg" src="assets/tower/feature_ko.webp" width="1024" height="500" alt="">
+      <span class="tag" data-t="launch_tag">NEW · 12월 19일 출시</span>
     </div>
+    <div class="txt">
+      <div class="when" data-t="launch_when">iOS 12/19 · Android 사전 등록 중</div>
+      <h2 id="featName" data-t="tw_name">세계 최고의 빌딩 키우기</h2>
+      <div class="sub" data-t="tw_sub">Tower Maker: Idle Skyscraper</div>
+      <p data-t="tw_h2">1층 빵집에서 구름 위 200층까지</p>
+      <div class="coupon"><span data-t="coupon_t">사전등록 감사 쿠폰</span><b>PREREG200</b><button type="button" id="copyCode" data-t="copy">복사</button><small data-t="coupon_s">다이아 200 + 수입 2시간치 · 12/19~1/31</small></div>
+      <div class="btns">
+        <a class="b" data-store="as" data-t="btn_as" href="https://apps.apple.com/app/id6829129449" target="_blank" rel="noopener">App Store 사전 주문</a>
+        <a class="b" data-store="gp" data-t="btn_gp" href="https://play.google.com/store/apps/details?id=com.guris.towermaker" target="_blank" rel="noopener">Google Play 사전 등록</a>
+        <button class="b alt" type="button" data-mv data-t="btn_mv">▶ 주제가 MV</button>
+      </div>
+    </div>
+  </article>
+
+  <section id="games">
+    <div class="grp"><h2 data-t="grp_soon">출시 예정 · 사전등록</h2><ul class="list" data-grp="soon"></ul></div>
+    <div class="grp"><h2><span data-t="grp_live">출시</span><span data-n="live"></span></h2><ul class="list" data-grp="live"></ul></div>
+    <div class="grp"><h2 data-t="grp_dev">개발 중</h2><ul class="list" data-grp="dev"></ul></div>
+    <details class="grp old"><summary class="h"><span data-t="grp_old">지난 게임 (2015–2018)</span><span data-n="old"></span></summary><ul class="list" data-grp="old"></ul></details>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 data-t="contact_h">GuRis에 연락하기</h2>
+    <p data-t="contact_p">협업, 퍼블리싱, 취재 문의와 게임 피드백 모두 환영합니다.</p>
     <div class="links">
-      <a href="mailto:guristest@gmail.com">이메일</a>
-      <a href="https://www.youtube.com/channel/UC-lySgqNnfwWANtLAmbYjRA" target="_blank" rel="noopener">YouTube</a>
+      <a class="press" href="press/towermaker/" data-t="l_press">프레스 키트</a>
+      <a href="mailto:guristest@gmail.com" data-t="l_mail">이메일</a>
       <a href="https://x.com/guris_studio" target="_blank" rel="noopener">X</a>
+      <a href="https://www.youtube.com/channel/UC-lySgqNnfwWANtLAmbYjRA" target="_blank" rel="noopener">YouTube</a>
       <a href="https://www.instagram.com/guris_game" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.threads.net/@guris_game" target="_blank" rel="noopener">Threads</a>
-      <a href="https://cafe.naver.com/gurisgame" target="_blank" rel="noopener">네이버 카페</a>
-      <a href="https://linktr.ee/GurisGame" target="_blank" rel="noopener">Linktree</a>
+      <a href="https://cafe.naver.com/gurisgame" target="_blank" rel="noopener" data-t="l_cafe">네이버 카페</a>
     </div>
-  </div>
-  <footer>© GuRis</footer>
-</section>
+  </section>
+
+  <footer>
+    <span>© GuRis</span>
+    <a href="super-blacksmith/privacy.html">Super Blacksmith · Privacy</a>
+    <a href="super-blacksmith/terms.html">Terms</a>
+  </footer>
 </main>
 
+<dialog id="mv" aria-label="Music video">
+  <div class="bar"><span data-t="mv_title">주제가 MV 「세계 최고의 빌딩」</span><button type="button" id="mvClose" data-t="close">닫기</button></div>
+  <div class="vid"></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* 2026-12-19 00:00 KST부터 iOS 받기 문구로 바뀜 */
+const LAUNCHED = Date.now() >= Date.UTC(2026, 11, 18, 15);
+const MV_ID = 'Cu0e109Iuzg';
 
-/* 별: 낮은 해상도로 그려 픽셀 느낌 유지 */
-(function () {
-  const c = document.getElementById('stars'), x = c.getContext('2d');
-  let stars = [];
-  function size() {
-    c.width = Math.ceil(c.clientWidth / 4); c.height = Math.ceil(c.clientHeight / 4);
-    stars = Array.from({ length: Math.round(c.width * c.height / 260) }, () => ({ x: Math.random() * c.width | 0, y: Math.random() * c.height * .8 | 0, p: Math.random() * 6.28, s: .5 + Math.random() * 1.5 }));
-    draw(0);
-  }
-  function draw(t) {
-    x.clearRect(0, 0, c.width, c.height);
-    for (const s of stars) { const a = .35 + .65 * Math.abs(Math.sin(s.p + t * .001 * s.s)); x.fillStyle = `rgba(190,215,255,${a * (1 - s.y / c.height)})`; x.fillRect(s.x, s.y, 1, 1); }
-  }
-  c.style.imageRendering = 'pixelated';
-  addEventListener('resize', size); size();
-  if (!still) (function loop(t) { if (scrollY < innerHeight) draw(t); requestAnimationFrame(loop); })(0);
-})();
+const T = {
+ko: {
+  _title:'GuRis — 1인 게임 스튜디오',
+  hero_h1:'혼자서 기획하고, 그리고, 만드는 게임 스튜디오', hero_p:'GuRis의 게임을 한곳에 모았어요.',
+  launch_tag:['NEW · 12월 19일 출시','NEW · 지금 App Store에서'],
+  launch_when:['iOS 12/19 · Android 사전 등록 중','iOS 출시 · Android 사전 등록 중'],
+  tw_name:'세계 최고의 빌딩 키우기', tw_sub:'Tower Maker: Idle Skyscraper',
+  btn_as:['App Store 사전 주문','App Store에서 받기'], btn_gp:'Google Play 사전 등록', btn_mv:'▶ 주제가 MV',
+  coupon_t:'사전등록 감사 쿠폰', copy:'복사', copied:'복사했어요: PREREG200', coupon_s:'다이아 200 + 수입 2시간치 · 12/19~1/31',
+  grp_soon:['출시 예정 · 사전등록','새로 나온 게임'], grp_live:'출시', grp_dev:'개발 중', grp_old:'지난 게임 (2015–2018)',
+  ge_tw:'방치형 빌딩 키우기', ge_se:'힐링 항해·낚시', ge_sh:'차량 전투 액션', ge_mi:'방치형 스토리', ge_smith:'대장장이 키우기', ge_pang:'매장 키우기', ge_bus:'좀비 버스 액션', ge_dollar:'캐주얼',
+  st_tw:['iOS 12/19 · Android 사전등록','iOS 출시 · Android 사전등록'], st_se:'12/8 출시', new:'NEW', more:'자세히',
+  dev_name:'다음 게임 준비 중', dev_genre:'새 소식은 X에서 가장 먼저', dev_btn:'X 팔로우',
+  tw_h2:'1층 빵집에서 구름 위 200층까지',
+  tw_p:'매장을 들이고 매니저를 고용해 빌딩을 올리세요. 게임을 꺼 둔 사이에도 돈이 쌓이고 빌딩은 높아집니다. 20층마다 새 구역이 열리고, 꼭대기에서는 상량식 불꽃놀이와 펜트하우스가 기다립니다.',
+  tw_li:['쌍둥이 비서 하나·하준의 음성 대사, 출근 브리핑, 오늘의 운세','다섯 층짜리 수족관과 동물원, 지하 상가·지하철·하이퍼루프까지','서울에서 부산·도쿄·싱가포르·뉴욕·두바이로, 6개 도시'],
+  se_name:'잘 자, 바다야', se_h2:'뗏목 하나로 부산에서 세계의 바다까지',
+  se_p:'시간에 쫓기지 않는 픽셀 아트 항해 게임. 날씨와 시간대에 따라 달라지는 바다에서 낚시하고, 잠수하고, 뗏목 위의 작은 집을 꾸밉니다.',
+  se_li:['물고기 37종, 비와 폭풍과 밤바다에만 나오는 희귀 어종','도쿄, 시드니, 카이로, 남극까지 실제 항구 26곳','50벌 넘는 의상, 고양이·강아지·수달·돌고래 펫'],
+  sh_name:'시바트럭', sh_h2:'달리고, 쏘고, 살아남아라',
+  sh_p:'강아지 특공대와 군용 지프를 타고 도로를 질주하며 적과 거대 괴수를 물리치는 액션 게임. 업그레이드와 장비는 다음 판에도 이어집니다.',
+  sh_li:['람보 퍼그, 오토바이 불독, 그리고 드론 부대','세계를 누비는 38개 스테이지와 괴수 보스 군단','매 판 달라지는 강화 3택 1, 자동차 35종 수집'],
+  mi_name:'지하노역소', mi_h2:'빚을 갚고 지하에서 탈출하라',
+  mi_p:'큰 빚을 지고 지하 노역소에 끌려온 청년의 이야기. 일해서 빚을 갚는 방치형 게임에 스토리를 얹었습니다.',
+  mi_li:['동료들과 함께 캐는 지하 채굴과 지하 광장','거대 바위, 마물광산, 용암 속 보스전','로켓을 타고 달에서도 채굴'],
+  contact_h:'GuRis에 연락하기', contact_p:'협업, 퍼블리싱, 취재 문의와 게임 피드백 모두 환영합니다.',
+  l_press:'프레스 키트', l_mail:'이메일', l_cafe:'네이버 카페',
+  mv_title:'주제가 MV 「세계 최고의 빌딩」', close:'닫기', shot:'스크린샷'
+},
+en: {
+  _title:'GuRis — One-person game studio',
+  hero_h1:'A one-person studio that plans, draws and builds its own games', hero_p:'Every GuRis game in one place.',
+  launch_tag:['NEW · Out Dec 19','NEW · Out now on iOS'],
+  launch_when:['iOS Dec 19 · Android pre-registration open','iOS out now · Android pre-registration open'],
+  tw_name:'Tower Maker: Idle Skyscraper', tw_sub:'',
+  btn_as:['Pre-order on the App Store','Download on the App Store'], btn_gp:'Pre-register on Google Play', btn_mv:'▶ Theme song MV',
+  coupon_t:'Pre-registration gift', copy:'Copy', copied:'Copied: PREREG200', coupon_s:'200 diamonds + 2 hours of income · Dec 19 – Jan 31',
+  grp_soon:['Coming soon · Pre-register','New release'], grp_live:'Out now', grp_dev:'In development', grp_old:'Older games (2015–2018)',
+  ge_tw:'Idle tower builder', ge_se:'Cozy sailing & fishing', ge_sh:'Vehicle combat action', ge_mi:'Idle story', ge_smith:'Idle blacksmith', ge_pang:'Shop tycoon', ge_bus:'Zombie bus action', ge_dollar:'Casual',
+  st_tw:['iOS Dec 19 · Android pre-registration','Out on iOS · Android pre-registration'], st_se:'Out Dec 8', new:'NEW', more:'More',
+  dev_name:'Next game in the works', dev_genre:'News lands on X first', dev_btn:'Follow on X',
+  tw_h2:'From a bakery on floor 1 to floor 200 above the clouds',
+  tw_p:'Bring in shops, hire managers and build upward. Money keeps coming in while the game is closed. A new zone opens every 20 floors, and a topping-out fireworks show and a penthouse wait at the top.',
+  tw_li:['Twin secretaries Hana & Hajun with voiced lines, morning briefings and daily fortunes','A five-floor aquarium and a zoo, plus an underground mall, a subway and a hyperloop','Six cities: Seoul, Busan, Tokyo, Singapore, New York and Dubai'],
+  se_name:'Goodnight, Sea', se_h2:'From Busan to the world\'s oceans on a single raft',
+  se_p:'A pixel-art sailing game with no timers. Fish, dive and decorate the little house on your raft, on a sea that changes with the weather and the time of day.',
+  se_li:['37 kinds of fish, with rare ones that only come out in rain, storms or at night','26 real ports, from Tokyo and Sydney to Cairo and Antarctica','Over 50 outfits, plus cat, dog, otter and dolphin pets'],
+  sh_name:'Shiba Truck', sh_h2:'Drive, shoot, survive',
+  sh_p:'A squad of dogs in a military jeep races down the road, blasting enemies and giant monsters. Upgrades and gear carry over to the next run.',
+  sh_li:['A Rambo pug, a motorbike bulldog and a drone squad','38 stages around the world and a gang of monster bosses','A new pick-one-of-three power-up every run, 35 cars to collect'],
+  mi_name:'Underground Story', mi_h2:'Pay off the debt and escape the underground',
+  mi_p:'A young man is dragged into an underground labor camp over a huge debt. An idle game about working it off, with a story on top.',
+  mi_li:['Dig with your crew, and a plaza underground','Giant boulders, a monster mine and a boss in the lava','Mine on the moon by rocket'],
+  contact_h:'Contact GuRis', contact_p:'Collaboration, publishing, press and feedback are all welcome.',
+  l_press:'Press kit', l_mail:'Email', l_cafe:'Naver Cafe',
+  mv_title:'Theme song MV: "The World\'s Best Building"', close:'Close', shot:'Screenshot'
+},
+ja: {
+  _title:'GuRis — ひとりのゲームスタジオ',
+  hero_h1:'ひとりで企画し、描き、つくるゲームスタジオ', hero_p:'GuRisのゲームをまとめて紹介します。',
+  launch_tag:['NEW · 12月19日配信','NEW · App Storeで配信中'],
+  launch_when:['iOS 12/19配信 · Android 事前登録受付中','iOS配信中 · Android 事前登録受付中'],
+  tw_name:'世界一のビルを育てよう', tw_sub:'Tower Maker: Idle Skyscraper',
+  btn_as:['App Storeで予約注文','App Storeでダウンロード'], btn_gp:'Google Playで事前登録', btn_mv:'▶ 主題歌MV',
+  coupon_t:'事前登録のお礼クーポン', copy:'コピー', copied:'コピーしました：PREREG200', coupon_s:'ダイヤ200個＋収入2時間分 · 12/19〜1/31',
+  grp_soon:['配信予定 · 事前登録','新作'], grp_live:'配信中', grp_dev:'開発中', grp_old:'過去のゲーム（2015–2018）',
+  ge_tw:'放置系ビル育成', ge_se:'癒やしの航海・釣り', ge_sh:'車両バトルアクション', ge_mi:'放置系ストーリー', ge_smith:'鍛冶屋育成', ge_pang:'お店経営', ge_bus:'ゾンビバスアクション', ge_dollar:'カジュアル',
+  st_tw:['iOS 12/19 · Android 事前登録','iOS配信中 · Android 事前登録'], st_se:'12/8配信', new:'NEW', more:'詳しく',
+  dev_name:'次のゲームを開発中', dev_genre:'最新情報はXでいち早く', dev_btn:'Xでフォロー',
+  tw_h2:'1階のパン屋から雲の上の200階まで',
+  tw_p:'お店を入れ、マネージャーを雇って、ビルを上へ伸ばそう。アプリを閉じている間もお金がたまります。20階ごとに新しいゾーンが開き、最上階では上棟式の花火とペントハウスが待っています。',
+  tw_li:['双子の秘書ハナとハジュン：ボイス、朝の報告、今日の運勢','5フロアの水族館や動物園、地下街・地下鉄・ハイパーループまで','ソウルから釜山・東京・シンガポール・ニューヨーク・ドバイへ、6都市'],
+  se_name:'おやすみ、海', se_h2:'いかだひとつで、釜山から世界の海へ',
+  se_p:'時間に追われないドット絵の航海ゲーム。天気や時間帯で変わる海で、釣りをして、潜って、いかだの上の小さな家を飾ります。',
+  se_li:['魚37種、雨や嵐や夜の海にだけ現れるレア魚も','東京、シドニー、カイロ、南極まで、実在の港26か所','50着以上の衣装、ネコ・イヌ・カワウソ・イルカのペット'],
+  sh_name:'柴トラ', sh_h2:'走れ、撃て、生き残れ',
+  sh_p:'犬の特攻隊が軍用ジープで道路を駆け抜け、敵や巨大怪獣を倒すアクションゲーム。強化と装備は次のプレイにも引き継がれます。',
+  sh_li:['ランボーパグ、バイクのブルドッグ、そしてドローン部隊','世界をめぐる38ステージと怪獣ボス軍団','毎回変わる3択強化、車35種をコレクション'],
+  mi_name:'地下監獄物語', mi_h2:'借金を返して、地下から脱出せよ',
+  mi_p:'大きな借金を背負い、地下の強制労働所に連れてこられた青年の物語。働いて借金を返す放置ゲームにストーリーを乗せました。',
+  mi_li:['仲間と掘る地下採掘と地下広場','巨大な岩、魔物鉱山、溶岩の中のボス戦','ロケットで月でも採掘'],
+  contact_h:'GuRisへのお問い合わせ', contact_p:'コラボ、パブリッシング、取材のご相談やゲームへのご意見、どれも歓迎です。',
+  l_press:'プレスキット', l_mail:'メール', l_cafe:'Naverカフェ',
+  mv_title:'主題歌MV「世界最高のビル」', close:'閉じる', shot:'スクリーンショット'
+}};
 
-/* 고도계: 스크롤 위치를 층·수심·지하 깊이로 보여 주고, 눈금은 구역 이동 링크 */
-(function () {
-  const zones = [...document.querySelectorAll('[data-g]')], gauge = document.querySelector('.gauge'), car = document.getElementById('car'), debt = document.getElementById('debt');
-  const ticks = zones.map((z, i) => { const a = document.createElement('a'); a.href = '#' + z.id; a.textContent = z.dataset.label; a.style.top = (i / (zones.length - 1) * 100) + '%'; gauge.insertBefore(a, car); return a; });
-  const lerp = (a, b, p) => Math.round(a + (b - a) * p), n = v => v.toLocaleString('ko-KR');
-  const read = { space: p => '고도 ' + n(lerp(12000, 900, p)) + 'm', floor: p => lerp(200, 1, p) + '층', ground: () => '지상 0m', depth: p => '수심 ' + lerp(0, 40, p) + 'm', base: p => '지하 ' + lerp(1, 99, p) + '층', floorend: () => '바닥' };
-  const wide = matchMedia('(min-width: 901px)');
-  function update() {
-    const mid = scrollY + innerHeight / 2; let i = 0;
-    zones.forEach((z, k) => { if (z.offsetTop <= mid) i = k; });
-    const z = zones[i], p = Math.min(1, Math.max(0, (mid - z.offsetTop) / z.offsetHeight));
-    car.textContent = read[z.dataset.g](p);
-    ticks.forEach((a, k) => a.setAttribute('aria-current', k === i));
-    car.style.top = wide.matches ? ((i + p) / (zones.length - 1) * 100).toFixed(2) + '%' : '';
-    if (z.id === 'mine') debt.textContent = '₩' + n(lerp(999999999, 0, p));
-  }
-  addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
-})();
+/* ---------- 게임 목록: 새 게임은 여기에 한 줄 ---------- */
+const SH = (dir, names) => names.map(n => 'assets/shots/' + dir + '/' + n + '.webp');
+const GAMES = [
+  { grp:'soon', icon:'assets/icons/6829129449.jpg', name:'tw_name', genre:'ge_tw', st:'st_tw', as:'https://apps.apple.com/app/id6829129449', gp:'TOWER', d:'tw', shots:'TOWER', mv:1 },
+  { grp:'live', icon:'assets/icons/6781494299.jpg', name:'se_name', genre:'ge_se', st:'st_se', isNew:1, as:'https://apps.apple.com/app/id6781494299', gp:'https://play.google.com/store/apps/details?id=com.guris.waterworld', d:'se', land:1,
+    shots:SH('sea', ['01_hero_sunset','10_night','02_fishing','03_dive','09_storm','05_worldmap','08_decor','07_wardrobe']) },
+  { grp:'live', icon:'assets/icons/6787904572.jpg', name:'sh_name', genre:'ge_sh', as:'https://apps.apple.com/app/id6787904572', gp:'https://play.google.com/store/apps/details?id=com.guris.humvdogslegend2', d:'sh',
+    shots:SH('shiba', ['01_hero','04_boss','02_action','05_barrage','03_pick','06_world','07_garage','08_research']) },
+  { grp:'live', icon:'assets/icons/1546968607.jpg', name:'mi_name', genre:'ge_mi', as:'https://apps.apple.com/app/id1546968607', gp:'https://play.google.com/store/apps/details?id=com.guris.undergrounds', d:'mi',
+    shots:SH('mine', ['01_mine','04_lobby','02_boss_stone','03_monster_mine','05_defence','06_moon','07_island','08_hell']) },
+  { grp:'dev', q:1, name:'dev_name', genre:'dev_genre', x:'https://x.com/guris_studio' },
+  { grp:'old', icon:'assets/icons/1337659036.jpg', title:'Seoul Zombie Bus', genre:'ge_bus', year:2018, as:'https://apps.apple.com/app/id1337659036' },
+  { grp:'old', icon:'assets/icons/1050863222.jpg', title:'Give Me One Dollar', genre:'ge_dollar', year:2015, as:'https://apps.apple.com/app/id1050863222' },
+  { grp:'old', icon:'assets/icons/1048251184.jpg', title:'콜라 소다 핫도그 - 파라다이스팡', genre:'ge_pang', year:2015, as:'https://apps.apple.com/app/id1048251184' },
+  { grp:'old', icon:'assets/icons/976996107.jpg', title:'대장장이 키우기 - 탈모탈출', genre:'ge_smith', year:2015, as:'https://apps.apple.com/app/id976996107' }
+];
 
-/* 영상은 화면에 들어왔을 때만 재생 */
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+let lang = 'ko';
+const pick = v => Array.isArray(v) ? v[LAUNCHED ? 1 : 0] : v;
+const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const playLink = () => 'https://play.google.com/store/apps/details?id=com.guris.towermaker&hl=' + lang + '&referrer=utm_source%3Dguris_kr';
+const ext = (h, txt, cls) => '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + esc(h) + '" target="_blank" rel="noopener">' + esc(txt) + '</a>';
+
+function gameHTML(g, t){
+  const name = g.title || pick(t[g.name]);
+  const st = g.st ? pick(t[g.st]) : g.year ? String(g.year) : '';
+  const gp = g.gp === 'TOWER' ? playLink() : g.gp;
+  const ic = g.q ? '<div class="ic q" aria-hidden="true">?</div>' : '<div class="ic"><img src="' + g.icon + '" alt="" width="56" height="56" loading="lazy"></div>';
+  const go = '<div class="go">' + [g.as && ext(g.as, 'App Store'), gp && ext(gp, 'Google Play'), g.x && ext(g.x, t.dev_btn)].filter(Boolean).join('') + '</div>';
+  const info = '<div><b>' + esc(name) + (g.isNew ? '<span class="new">' + esc(t.new) + '</span>' : '') + '</b><span>' + esc(pick(t[g.genre])) + (st ? ' · ' + esc(st) : '') + '</span>' + (g.d ? '<span class="more">' + esc(t.more) + '</span>' : '') + '</div>';
+  const row = '<div class="row">' + ic + info + go + '</div>';
+  if (!g.d) return '<li>' + row + '</li>';
+  const shots = g.shots === 'TOWER' ? [1,2,3,4,5,6,7,8].map(i => 'assets/shots/tower/' + lang + '/0' + i + '.webp') : g.shots;
+  const det = '<div class="det"><h3>' + esc(t[g.d + '_h2']) + '</h3><p>' + esc(t[g.d + '_p']) + '</p><ul>' + t[g.d + '_li'].map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>'
+    + '<div class="shots' + (g.land ? ' land' : '') + '" tabindex="0">' + shots.map((s, i) => '<img src="' + s + '" alt="' + esc(name + ' ' + t.shot + ' ' + (i + 1)) + '" loading="lazy">').join('') + '</div>'
+    + (g.mv ? '<div class="btns"><button class="b alt" type="button" data-mv>' + esc(t.btn_mv) + '</button></div>' : '') + '</div>';
+  return '<li><details class="g"><summary>' + row + '</summary>' + det + '</details></li>';
+}
+
+function render(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.title = t._title;
+  $$('[data-t]').forEach(el => { const v = pick(t[el.dataset.t]); if (typeof v !== 'string') return; el.textContent = v; el.hidden = v === ''; });
+  $$('.langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
+  $$('[data-store=gp]').forEach(a => a.href = playLink());
+  $('#launchImg').src = 'assets/tower/feature_' + lang + '.webp';
+  $('#launchImg').alt = t.tw_name;
+  const open = [...$$('details.g')].map(d => d.open);
+  $$('.list').forEach(ul => ul.innerHTML = GAMES.filter(g => g.grp === ul.dataset.grp).map(g => gameHTML(g, t)).join(''));
+  $$('details.g').forEach((d, i) => d.open = !!open[i]);
+  $$('[data-n]').forEach(e => e.textContent = GAMES.filter(g => g.grp === e.dataset.n).length);
+}
+
+/* 가게 버튼은 접기/펴기 없이 바로 가게로 */
+document.addEventListener('click', e => { if (e.target.closest('summary .go a')) e.stopPropagation(); }, true);
+
+/* MV */
+const mv = $('#mv');
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-mv]')) return;
+  mv.querySelector('.vid').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + MV_ID + '?autoplay=1&rel=0&hl=' + lang + '" title="MV" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  mv.showModal();
+});
+$('#mvClose').addEventListener('click', () => mv.close());
+mv.addEventListener('click', e => { if (e.target === mv) mv.close(); });
+mv.addEventListener('close', () => mv.querySelector('.vid').innerHTML = '');
+
+/* 쿠폰 복사 */
+let th = 0;
+function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(th); th = setTimeout(() => t.classList.remove('on'), 2400); }
+$('#copyCode').addEventListener('click', async () => { try { await navigator.clipboard.writeText('PREREG200'); } catch (_) {} toast(T[lang].copied); });
+
+/* 상단 줄 */
+addEventListener('scroll', () => $('#hdr').classList.toggle('line', scrollY > 8), { passive: true });
+
+/* 언어 */
+$$('.langs button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.l; try { localStorage.setItem('guris_lang', lang); } catch (_) {} history.replaceState(null, '', '?lang=' + lang + location.hash); render(); }));
 (function () {
-  const vs = document.querySelectorAll('.phone video'); if (still) { vs.forEach(v => v.controls = true); return; }
-  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .25 });
-  vs.forEach(v => io.observe(v));
+  const q = new URLSearchParams(location.search).get('lang');
+  let saved = null; try { saved = localStorage.getItem('guris_lang'); } catch (_) {}
+  const nav = (navigator.language || 'ko').slice(0, 2);
+  lang = [q, saved, nav].find(v => v && T[v]) || 'en';
+  render();
 })();
 </script>
 </body>
