@@ -40,7 +40,7 @@
   const q = new URLSearchParams(location.search), src = (q.get('s') || 'guris_link').replace(/[^\w-]/g, '').slice(0, 40);
   const hl = (navigator.language || 'en').slice(0, 2);
   const gp = 'https://play.google.com/store/apps/details?id=com.guris.towermaker&hl=' + hl + '&referrer=utm_source%3D' + src;
-  const as = 'https://apps.apple.com/'+(hl==='ko'?'kr/':hl==='ja'?'jp/':'')+'app/id6829129449';
+  const as = (hl==='ko'?'https://apps.apple.com/kr/app/%EC%84%B8%EA%B3%84-%EC%B5%9C%EA%B3%A0%EC%9D%98-%EB%B9%8C%EB%94%A9-%ED%82%A4%EC%9A%B0%EA%B8%B0-%EB%B0%A9%EC%B9%98%ED%98%95-%ED%83%80%EC%9B%8C/id6829129449':hl==='ja'?'https://apps.apple.com/jp/app/%E4%B8%96%E7%95%8C%E4%B8%80%E3%81%AE%E3%83%93%E3%83%AB%E3%82%92%E8%82%B2%E3%81%A6%E3%82%88%E3%81%86-%E6%94%BE%E7%BD%AE%E3%82%BF%E3%83%AF%E3%83%BC/id6829129449':'https://apps.apple.com/app/apple-store/id6829129449')+'?pt=1800860&ct=tower_'+(src||'direct')+'&mt=8';
   document.getElementById('as').href=as;
   document.getElementById('gp').href = gp;
   document.getElementById('reels').href='/towermaker/play/?s='+src;

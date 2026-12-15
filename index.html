@@ -319,7 +319,7 @@ let lang = 'ko';
 const pick = v => Array.isArray(v) ? v[LAUNCHED ? 1 : 0] : v;
 const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const towerSource=(new URLSearchParams(location.search).get('s')||'guris_kr').replace(/[^a-z0-9_-]/gi,'').slice(0,32)||'guris_kr';
-const towerApple=()=> 'https://apps.apple.com/'+(lang==='ko'?'kr/':lang==='ja'?'jp/':'')+'app/id6829129449';
+const towerApple=()=>(lang==='ko'?'https://apps.apple.com/kr/app/%EC%84%B8%EA%B3%84-%EC%B5%9C%EA%B3%A0%EC%9D%98-%EB%B9%8C%EB%94%A9-%ED%82%A4%EC%9A%B0%EA%B8%B0-%EB%B0%A9%EC%B9%98%ED%98%95-%ED%83%80%EC%9B%8C/id6829129449':lang==='ja'?'https://apps.apple.com/jp/app/%E4%B8%96%E7%95%8C%E4%B8%80%E3%81%AE%E3%83%93%E3%83%AB%E3%82%92%E8%82%B2%E3%81%A6%E3%82%88%E3%81%86-%E6%94%BE%E7%BD%AE%E3%82%BF%E3%83%AF%E3%83%BC/id6829129449':'https://apps.apple.com/app/apple-store/id6829129449')+'?pt=1800860&ct=tower_'+(towerSource||'direct')+'&mt=8';
 const playLink = () => 'https://play.google.com/store/apps/details?id=com.guris.towermaker&hl=' + lang + '&referrer=utm_source%3D'+towerSource+'%26utm_campaign%3Dtower_launch';
 const ext = (h, txt, cls) => '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + esc(h) + '" target="_blank" rel="noopener">' + esc(txt) + '</a>';
 

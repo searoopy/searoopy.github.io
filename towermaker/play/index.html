@@ -36,7 +36,7 @@ function render(l){
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.lang===lang));
  ['h1','#lead','#terms','#reward','#copy','','#watch'].forEach((s,i)=>{if(s)$(s).textContent=txt[i]});
  $('#tag').textContent=txt[8]+(before?' · '+txt[7]:'');
- $('#ios').href='https://apps.apple.com/'+(lang==='ko'?'kr/':lang==='ja'?'jp/':'')+'app/id6829129449';
+ $('#ios').href=(lang==='ko'?'https://apps.apple.com/kr/app/%EC%84%B8%EA%B3%84-%EC%B5%9C%EA%B3%A0%EC%9D%98-%EB%B9%8C%EB%94%A9-%ED%82%A4%EC%9A%B0%EA%B8%B0-%EB%B0%A9%EC%B9%98%ED%98%95-%ED%83%80%EC%9B%8C/id6829129449':lang==='ja'?'https://apps.apple.com/jp/app/%E4%B8%96%E7%95%8C%E4%B8%80%E3%81%AE%E3%83%93%E3%83%AB%E3%82%92%E8%82%B2%E3%81%A6%E3%82%88%E3%81%86-%E6%94%BE%E7%BD%AE%E3%82%BF%E3%83%AF%E3%83%BC/id6829129449':'https://apps.apple.com/app/apple-store/id6829129449')+'?pt=1800860&ct=tower_'+(src||'direct')+'&mt=8';
  $('#play').href='https://play.google.com/store/apps/details?id=com.guris.towermaker&hl='+lang+'&referrer='+encodeURIComponent('utm_source='+src+'&utm_medium=organic&utm_campaign=tower_launch');
  $('.gift').hidden=Date.now()>=Date.UTC(2027,0,31,15);
  $('#episodes').replaceChildren(...clips.map((c,j)=>{const b=document.createElement('button');b.textContent=c[1+langs.indexOf(lang)];b.onclick=()=>{choose(j,true);if(innerWidth<760)$('video').scrollIntoView({block:'center'})};return b}));
