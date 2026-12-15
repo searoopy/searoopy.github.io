@@ -29,8 +29,9 @@
   <img src="../assets/tower/icon.png" alt="">
   <h1 id="h">세계 최고의 빌딩 키우기</h1>
   <p>Tower Maker: Idle Skyscraper</p>
-  <a class="hot" id="as" href="https://apps.apple.com/app/id6829129449">App Store</a>
+  <a class="hot" id="as" href="https://apps.apple.com/kr/app/id6829129449">App Store</a>
   <a id="gp" href="https://play.google.com/store/apps/details?id=com.guris.towermaker">Google Play</a>
+  <a class="home" id="reels" href="/towermaker/play/">플레이 영상 · Gameplay</a>
   <a class="home" id="home" href="../">guris.kr</a>
 </div>
 <script>
@@ -39,8 +40,10 @@
   const q = new URLSearchParams(location.search), src = (q.get('s') || 'guris_link').replace(/[^\w-]/g, '').slice(0, 40);
   const hl = (navigator.language || 'en').slice(0, 2);
   const gp = 'https://play.google.com/store/apps/details?id=com.guris.towermaker&hl=' + hl + '&referrer=utm_source%3D' + src;
-  const as = 'https://apps.apple.com/app/id6829129449';
+  const as = 'https://apps.apple.com/'+(hl==='ko'?'kr/':hl==='ja'?'jp/':'')+'app/id6829129449';
+  document.getElementById('as').href=as;
   document.getElementById('gp').href = gp;
+  document.getElementById('reels').href='/towermaker/play/?s='+src;
   document.getElementById('home').href = '../?lang=' + (['ko', 'en', 'ja'].includes(hl) ? hl : 'en') + '#games';
   if (hl === 'ja') document.getElementById('h').textContent = '世界一のビルを育てよう';
   else if (hl !== 'ko') document.getElementById('h').textContent = 'Tower Maker';

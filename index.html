@@ -164,8 +164,9 @@
       <p data-t="tw_h2">1층 빵집에서 구름 위 200층까지</p>
       <div class="coupon"><span data-t="coupon_t">사전등록 감사 쿠폰</span><b>PREREG200</b><button type="button" id="copyCode" data-t="copy">복사</button><small data-t="coupon_s">다이아 200 + 수입 2시간치 · 12/19~1/31</small></div>
       <div class="btns">
-        <a class="b" data-store="as" data-t="btn_as" href="https://apps.apple.com/app/id6829129449" target="_blank" rel="noopener">App Store 사전 주문</a>
+        <a class="b" data-store="as" data-t="btn_as" href="https://apps.apple.com/kr/app/id6829129449" target="_blank" rel="noopener">App Store 사전 주문</a>
         <a class="b" data-store="gp" data-t="btn_gp" href="https://play.google.com/store/apps/details?id=com.guris.towermaker" target="_blank" rel="noopener">Google Play 사전 등록</a>
+        <a id="reelGallery" class="b alt" href="/towermaker/play/">플레이 영상 7편</a>
         <button class="b alt" type="button" data-mv data-t="btn_mv">▶ 주제가 MV</button>
       </div>
     </div>
@@ -299,7 +300,7 @@ ja: {
 /* ---------- 게임 목록: 새 게임은 여기에 한 줄 ---------- */
 const SH = (dir, names) => names.map(n => 'assets/shots/' + dir + '/' + n + '.webp');
 const GAMES = [
-  { grp:'soon', icon:'assets/icons/6829129449.jpg', name:'tw_name', genre:'ge_tw', st:'st_tw', as:'https://apps.apple.com/app/id6829129449', gp:'TOWER', d:'tw', shots:'TOWER', mv:1 },
+  { grp:'soon', icon:'assets/icons/6829129449.jpg', name:'tw_name', genre:'ge_tw', st:'st_tw', as:'https://apps.apple.com/kr/app/id6829129449', gp:'TOWER', d:'tw', shots:'TOWER', mv:1 },
   { grp:'live', icon:'assets/icons/6781494299.jpg', name:'se_name', genre:'ge_se', st:'st_se', isNew:1, as:'https://apps.apple.com/app/id6781494299', gp:'https://play.google.com/store/apps/details?id=com.guris.waterworld', d:'se', land:1,
     shots:SH('sea', ['01_hero_sunset','10_night','02_fishing','03_dive','09_storm','05_worldmap','08_decor','07_wardrobe']) },
   { grp:'live', icon:'assets/icons/6787904572.jpg', name:'sh_name', genre:'ge_sh', as:'https://apps.apple.com/app/id6787904572', gp:'https://play.google.com/store/apps/details?id=com.guris.humvdogslegend2', d:'sh',
@@ -317,7 +318,9 @@ const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s)
 let lang = 'ko';
 const pick = v => Array.isArray(v) ? v[LAUNCHED ? 1 : 0] : v;
 const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
-const playLink = () => 'https://play.google.com/store/apps/details?id=com.guris.towermaker&hl=' + lang + '&referrer=utm_source%3Dguris_kr';
+const towerSource=(new URLSearchParams(location.search).get('s')||'guris_kr').replace(/[^a-z0-9_-]/gi,'').slice(0,32)||'guris_kr';
+const towerApple=()=> 'https://apps.apple.com/'+(lang==='ko'?'kr/':lang==='ja'?'jp/':'')+'app/id6829129449';
+const playLink = () => 'https://play.google.com/store/apps/details?id=com.guris.towermaker&hl=' + lang + '&referrer=utm_source%3D'+towerSource+'%26utm_campaign%3Dtower_launch';
 const ext = (h, txt, cls) => '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + esc(h) + '" target="_blank" rel="noopener">' + esc(txt) + '</a>';
 
 function gameHTML(g, t){
@@ -325,7 +328,7 @@ function gameHTML(g, t){
   const st = g.st ? pick(t[g.st]) : g.year ? String(g.year) : '';
   const gp = g.gp === 'TOWER' ? playLink() : g.gp;
   const ic = g.q ? '<div class="ic q" aria-hidden="true">?</div>' : '<div class="ic"><img src="' + g.icon + '" alt="" width="56" height="56" loading="lazy"></div>';
-  const go = '<div class="go">' + [g.as && ext(g.as, 'App Store'), gp && ext(gp, 'Google Play'), g.x && ext(g.x, t.dev_btn)].filter(Boolean).join('') + '</div>';
+  const go = '<div class="go">' + [g.as && ext(g.gp==='TOWER'?towerApple():g.as, 'App Store'), gp && ext(gp, 'Google Play'), g.x && ext(g.x, t.dev_btn)].filter(Boolean).join('') + '</div>';
   const info = '<div><b>' + esc(name) + (g.isNew ? '<span class="new">' + esc(t.new) + '</span>' : '') + '</b><span>' + esc(pick(t[g.genre])) + (st ? ' · ' + esc(st) : '') + '</span>' + (g.d ? '<span class="more">' + esc(t.more) + '</span>' : '') + '</div>';
   const row = '<div class="row">' + ic + info + go + '</div>';
   if (!g.d) return '<li>' + row + '</li>';
@@ -342,6 +345,10 @@ function render(){
   document.title = t._title;
   $$('[data-t]').forEach(el => { const v = pick(t[el.dataset.t]); if (typeof v !== 'string') return; el.textContent = v; el.hidden = v === ''; });
   $$('.langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
+  $$('[data-store=as]').forEach(a=>a.href=towerApple());
+  const reel=document.getElementById('reelGallery');
+  reel.href='/towermaker/play/?lang='+lang+'&s='+towerSource;
+  reel.textContent=({ko:'플레이 영상 7편',en:'7 gameplay clips',ja:'プレイ動画7本'})[lang];
   $$('[data-store=gp]').forEach(a => a.href = playLink());
   $('#launchImg').src = 'assets/tower/feature_' + lang + '.webp';
   $('#launchImg').alt = t.tw_name;
