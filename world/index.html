@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tower Maker: Idle Skyscraper | GuRis Latin America &amp; Europe</title>
+<meta name="description" content="Build from a bakery to 200 floors. Pick your local Google Play and App Store pages, watch gameplay and download the GuRis press kit.">
+<meta property="og:image" content="https://guris.kr/world/es.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/tower/icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,sans-serif;color:#f3f7ff;background:radial-gradient(ellipse at top,#193e71 0,#09122a 55%);min-height:100vh}
+main,header,footer{width:min(94%,1080px);margin:auto}header,footer,nav,.brand{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header,footer{padding:18px 0}a{color:#dfedff;text-underline-offset:4px}a:hover{color:#ffdf8a}.brand{font-size:21px;font-weight:800;text-decoration:none}header img{border-radius:10px}select{border:1px solid #6586af;border-radius:10px;background:#112446;color:white;font:inherit;font-size:16px;padding:9px 10px;max-width:62%}
+.hero{background:#132c52;border-radius:24px;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;border:1px solid #36537b}.hero img{width:100%;height:auto;display:block}.intro{padding:clamp(22px,3.5vw,44px)}b{color:#ffdc79}h1{font-size:clamp(28px,3vw,40px);line-height:1.18;letter-spacing:-.025em;margin:12px 0}h2{font-size:26px;margin:30px 0 14px}.intro p{margin:12px 0 20px;color:#dfedff}.stores{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stores a{display:block;padding:11px 4px;background:#ffd564;border-radius:12px;text-align:center;color:#0e2142;font-weight:750;text-decoration:none}.stores a+a{background:#fff}.stores small{display:block;color:inherit;font-weight:550}small{font-size:14px;color:#c3d6eb}.intro>small{display:block;margin-top:14px}
+.gallery,.clips{display:grid;grid-template-columns:1fr 1fr;gap:18px}.clips{grid-template-columns:minmax(0,1fr) minmax(0,2.25fr)}video,.gallery img{display:block;width:100%;border-radius:15px;background:#060f23;margin-bottom:8px}.gallery img{aspect-ratio:16/9}video{aspect-ratio:16/9}#short{aspect-ratio:9/16}footer{border-top:1px solid #36537b;margin-top:32px;font-size:14px}a:focus-visible,select:focus-visible{outline:3px solid #72efd9;outline-offset:3px}
+@media(max-width:800px){.hero{display:flex;flex-direction:column-reverse}.intro{width:100%}.clips,.gallery{grid-template-columns:1fr}.clips article:first-child{width:min(100%,345px);margin:auto}.brand{font-size:18px}.brand img{width:30px;height:30px}.stores a{font-size:16px}.intro{padding:19px}header{padding:12px 0}h1{font-size:28px}}
+[hidden]{display:none!important}
+.hero{background:linear-gradient(120deg,#113861,#0b1f3a)}.stores a{background:#72efd9}.stores a+a{background:#fff}.stores small{font-size:13px}.stores a:hover{background:#ffda84}header{gap:6px}.brand{color:#fff}.brand img{border-radius:9px}#state{font-size:15px}#lead{line-height:1.45}
+@media(max-width:410px){.stores{gap:6px}.intro{padding:16px}.stores a{font-size:15px}.stores small{font-size:12px}.intro p{font-size:16px}}
+</style></head>
+<body><header><a class="brand" href="/"><img src="/assets/tower/icon.png" alt="" width="38" height="38">GuRis</a>
+<select id="market" aria-label="País / Land / Pays / Country"><optgroup label="América Latina"><option value="br">Brasil</option><option value="mx">México</option><option value="ar">Argentina</option><option value="cl">Chile</option><option value="co">Colombia</option><option value="pe">Perú</option></optgroup><optgroup label="Europa"><option value="de">Deutschland</option><option value="fr">France</option><option value="es">España</option><option value="gb">United Kingdom</option><option value="pt">Portugal</option><option value="at">Österreich</option><option value="ch">Schweiz</option><option value="be">Belgique</option><option value="ie">Ireland</option></optgroup></select></header>
+<main><section class="hero"><div class="intro"><b id="state"></b><h1 id="name">Tower Maker: Idle Skyscraper</h1><p id="lead"></p>
+<div class="stores"><a id="gp" href="https://play.google.com/store/apps/details?id=com.guris.towermaker&amp;hl=pt_BR&amp;gl=BR">Google Play<small>Android</small></a><a id="ios" href="https://apps.apple.com/br/app/tower-maker-idle-skyscraper/id6829129449">App Store<small>iOS</small></a></div><small id="cost"></small></div><img id="cover" src="pt.png" alt="Tower Maker" width="1024" height="500"></section>
+<h2 id="videoTitle">Gameplay</h2><section class="clips"><article id="reel"><video id="short" controls playsinline preload="none" aria-label="Tower Maker"></video><a id="save" download>↓ MP4 · 19s</a></article><article><video id="trailer" controls playsinline preload="none"  aria-label="Trailer"></video><a id="trailerDL" download>↓ MP4 · 30s</a><p><small id="note"></small></p></article></section>
+<section id="press"><h2 id="pressTitle">Press kit</h2><p>1920 × 1080 · © GuRis</p><div class="gallery"></div></section>
+</main><footer>© GuRis<nav><a href="https://x.com/guris_studio">X</a><a href="https://www.instagram.com/guris_game/">Instagram</a><a href="mailto:gurisgamestudio@gmail.com">gurisgamestudio@gmail.com</a></nav></footer>
+<script>
+const $=s=>document.querySelector(s),q=new URLSearchParams(location.search),src=(q.get('s')||'direct').replace(/[^a-z0-9_-]/gi,'').slice(0,24)||'direct';
+const names={"br": "Brasil", "mx": "México", "ar": "Argentina", "cl": "Chile", "co": "Colombia", "pe": "Perú", "de": "Deutschland", "fr": "France", "es": "España", "gb": "United Kingdom", "pt": "Portugal", "at": "Österreich", "ch": "Schweiz", "be": "Belgique", "ie": "Ireland"},langcode={"br": "pt_BR", "mx": "es", "ar": "es", "cl": "es", "co": "es", "pe": "es", "de": "de", "fr": "fr", "es": "es", "gb": "en", "pt": "pt_PT", "at": "de", "ch": "de", "be": "fr", "ie": "en"};
+const copy={
+ pt:['Arranha-céu Idle','Comece com uma padaria. Abra lojas, contrate gerentes e veja as luzes da sua torre acenderem no 200º andar.','Pré-registro','Pré-venda','Grátis, com anúncios e compras no app.','Vídeos do jogo','Cenas de jogo editadas e aceleradas.','Material de imprensa'],
+ ptpt:['Arranha-céu Idle','Comece com uma padaria. Abra lojas, contrate gestores e veja as luzes da sua torre no 200.º andar.','Pré-registo','Pré-encomenda','Gratuito, com anúncios e compras integradas.','Vídeos do jogo','Imagens de jogo editadas e aceleradas. Vídeos em português do Brasil.','Material de imprensa'],
+ es:['Rascacielos Idle','Empieza con una panadería. Abre tiendas, contrata gerentes y sube hasta el piso 200 para ver cómo se ilumina la ciudad.','Registro previo','Reservar','Gratis, con anuncios y compras en la aplicación.','Vídeos del juego','Partida editada y acelerada.','Material de prensa'],
+ de:['Idle-Hochhaus','Deine Bäckerei ist erst der Anfang. Eröffne Läden, stelle Manager ein und genieße den Blick aus dem 200. Stock.','Vorregistrieren','Vorbestellen','Kostenlos mit Werbung und In-App-Käufen.','Spielszenen','Gekürzte und beschleunigte Spielaufnahmen.','Pressematerial'],
+ fr:['Gratte-ciel Idle','Tout commence dans une boulangerie. Ouvrez des boutiques, recrutez des responsables et admirez la ville depuis le 200e étage.','Se préinscrire','Précommander','Gratuit avec publicités et achats intégrés.','Vidéos du jeu','Séquences de jeu montées et accélérées.','Espace presse'],
+ en:['Idle Skyscraper','Start with a bakery, open shops and hire managers. At sunset, take the lift to the 200th floor and watch the city light up.','Pre-register','Pre-order','Free to play with ads and in-app purchases.','Gameplay','Edited and sped up for length.','Press kit']
+};
+const zones={br:'America/Sao_Paulo',mx:'America/Mexico_City',ar:'America/Argentina/Buenos_Aires',cl:'America/Santiago',co:'America/Bogota',pe:'America/Lima',gb:'Europe/London',pt:'Europe/Lisbon',ie:'Europe/Dublin'};
+function render(c){
+ const lang=langcode[c].slice(0,2),t=copy[c==='pt'?'ptpt':lang],v=lang==='pt'?'br':lang==='es'?(c==='ar'?'ar':'mx'):lang==='fr'?'fr':'';
+ const now=new Intl.DateTimeFormat('sv-SE',{timeZone:zones[c]||'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const pre=now<'2026-12-19';
+ document.documentElement.lang=lang+'-'+c.toUpperCase();$('#market').value=c;$('#state').textContent=names[c]+' · Android / iOS';$('#name').textContent='Tower Maker: '+t[0];$('#lead').textContent=t[1];$('#cover').src=lang+'.png';
+ $('#gp').href='https://play.google.com/store/apps/details?id=com.guris.towermaker&hl='+langcode[c]+'&gl='+c.toUpperCase()+'&referrer='+encodeURIComponent('utm_source=world_'+src+'&utm_medium=organic&utm_campaign=tower_'+c);
+ $('#ios').href='https://apps.apple.com/'+c+'/app/tower-maker-idle-skyscraper/id6829129449?pt=1800860&ct=world_'+c+'_'+src+'&mt=8';
+ $('#gp small').textContent=pre?t[2]:'Android';$('#ios small').textContent=pre?t[3]:'iOS';$('#cost').textContent=t[4];$('#videoTitle').textContent=t[5];$('#note').textContent=t[6];$('#pressTitle').textContent=t[7];
+ $('#short').pause();$('#reel').hidden=!(pre&&v);$('#trailer').parentElement.style.gridColumn=pre&&v?'':'1/-1';
+ if(pre&&v){$('#short').poster=v+'-short.jpg';$('#short').src=v+'-short.mp4';$('#save').href=v+'-short.mp4'}
+ $('#trailer').poster=lang+'4.jpg';$('#trailer').src=lang+'.mp4';$('#trailerDL').href=lang+'.mp4';
+ $('.gallery').replaceChildren();
+ for(let i=1;i<=4;i++){const a=document.createElement('a'),img=new Image();a.href=img.src=lang+i+'.jpg';a.download='';img.alt='Tower Maker '+i;img.loading='lazy';a.append(img,'↓ JPG 0'+i);$('.gallery').append(a)}
+}
+for(const el of document.querySelectorAll('video'))el.onplay=()=>document.querySelectorAll('video').forEach(other=>{if(el!==other)other.pause()});
+$('#market').onchange=e=>{const c=e.target.value;q.set('c',c);history.replaceState(null,'','?'+q);render(c)};
+const region=navigator.language.split('-').pop().toLowerCase();
+render([q.get('c'),region,({es:'mx',de:'de',fr:'fr',pt:'br'})[navigator.language.slice(0,2)],'gb'].find(k=>Object.hasOwn(names,k)));
+</script></body></html>
