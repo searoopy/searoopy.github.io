@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>세계 최고의 빌딩 키우기 · Tower Maker | GuRis</title>
-<meta name="description" content="두 층에서 시작해 구름 위 200층까지. 실제 플레이 영상과 사전예약 안내를 만나보세요.">
+<meta name="description" content="두 층에서 시작해 구름 위 200층까지. 실제 플레이 영상과 쿠폰 안내를 만나보세요.">
 <meta property="og:title" content="세계 최고의 빌딩 키우기 · Tower Maker"><meta property="og:image" content="https://guris.kr/assets/tower/og_ko.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/tower/icon.png">
 <style>
@@ -9,15 +9,23 @@
 header,main,footer{max-width:1160px;margin:auto;padding:20px 5%}header,nav,footer,.gift{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}header a{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900}header img{border-radius:11px}nav{gap:10px}nav button{font-size:14px;color:#b3c6ea;padding:6px}nav button[aria-pressed=true]{color:#ffda72;border-bottom:2px solid}
 .hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:5%;background:linear-gradient(120deg,#0c5eaa,#0688e8);border-radius:28px;overflow:hidden}.art{width:100%;height:100%;object-fit:cover;object-position:50% 84%;max-height:600px;min-height:490px;mask-image:linear-gradient(to right,transparent,#000 20%)}.intro{padding:42px 0 42px 10%}h1{margin:16px 0;line-height:1.11;font-size:clamp(38px,4.6vw,68px);letter-spacing:-.065em;text-wrap:balance}.intro p{font-size:18px;line-height:1.65;max-width:24em}.tag{font-weight:800;color:#ffe291}.shops{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 16px}.shops a,.gift button{background:#ffd34f;color:#101d37;font-weight:800;padding:15px 19px;border-radius:13px}.shops a+a{background:white}.shops a:hover,.gift button:hover{transform:translateY(-2px)}.gift{background:#172d50;padding:20px 28px;border-radius:20px;margin-top:16px}.gift p{margin:6px 0;color:#cfddfa}.gift strong{font-size:21px}.gift button{padding:10px 16px}.show{display:grid;grid-template-columns:minmax(250px,330px) 1fr;gap:7%;align-items:center;margin:60px 5%}.show video{display:block;background:#030818;border:3px solid #4675af;width:100%;border-radius:22px;aspect-ratio:9/16}.show h2{font-size:clamp(26px,3vw,44px);letter-spacing:-.04em;margin:8px 0 18px}.show button{display:block;text-align:left;width:100%;border-bottom:1px solid #203b63;padding:15px 8px;color:#bdd1f1;font-weight:700}.show button[aria-pressed=true]{color:#ffda72;border-left:4px solid;padding-left:14px;background:#142949}footer{border-top:1px solid #284061;padding-block:30px;color:#c0d8ff;font-size:15px}footer a:hover{text-decoration:underline}small{font-size:14px}.gift[hidden]{display:none}
 @media(max-width:760px){.hero{display:block;position:relative}.art{position:absolute;inset:auto 0 0;min-height:0;height:355px;mask-image:linear-gradient(to bottom,transparent,#000 25%);object-position:50% 74%}.intro{padding:28px 22px 325px;position:relative;z-index:1}.intro p{font-size:16px}.shops{margin-top:19px}.shops a{flex:auto;text-align:center;font-size:15px;padding:14px 10px}.show{display:flex;flex-direction:column;margin:38px 0;gap:24px}.show video{width:min(76vw,285px)}.show>div{width:100%}.show button{padding:11px 8px}header,main{padding-block:12px}header img{width:32px}nav{gap:3px}.gift{padding:20px}h1{font-size:clamp(34px,8vw,48px)}}
-</style></head><body>
+#opening{margin:18px 0 30px;border:1px solid #3b7098;border-radius:21px;background:linear-gradient(115deg,#133756,#102449);padding:24px}
+ #introTitle,#giftTime{font-weight:750;color:#86f5da;letter-spacing:.025em;font-size:14px}
+ #snowGoal{color:#fff3c8;font-size:clamp(22px,4vw,31px);margin:9px 0}
+ #snowSteps,#reward{line-height:1.6;max-width:54ch;margin:8px 0 12px}
+ #snowLimit,#storeNote{color:#cae3fa;line-height:1.5}
+ #giftTime{color:inherit;display:block;margin-bottom:5px}
+ #storeNote{display:block;margin:8px 0 0}#opening[hidden],.gift[hidden]{display:none!important}
+ </style></head><body>
 <header><a href="/"><img src="/assets/tower/icon.png" alt="" width="40">GuRis</a><nav aria-label="Language"><button lang="ko">한국어</button><button lang="en">EN</button><a id="jpLink" href="/jp/" style="font-size:15px">日本語</a><a id="taiwan" href="/tw/" style="font-size:15px">繁體中文</a></nav></header>
 <main><section class="hero"><div class="intro"><span class="tag" id="tag">GuRis · 경영 시뮬레이션</span><h1>세계 최고의 빌딩 키우기</h1><p id="lead">두 층짜리 건물에 첫 가게를 열고, 이웃 가게를 합쳐 구름 위 200층까지 키워보세요.</p>
 <div class="shops"><a id="play" href="https://play.google.com/store/apps/details?id=com.guris.towermaker">Google Play</a><a id="ios" href="https://apps.apple.com/kr/app/id6829129449">App Store</a></div><small id="terms">무료 · 광고 및 앱 내 구매 포함</small></div><img class="art" alt="" src="/assets/tower/keyart.webp"></section>
-<section class="gift"><div><strong>PREREG200</strong><p id="reward"></p></div><button id="copy"></button></section>
-<section class="show"><video controls playsinline preload="none" aria-label="Tower Maker"></video><div><span class="tag">TOWER MAKER</span><h2 id="watch"></h2><div id="episodes"></div></div></section></main>
+<small id="storeNote"></small><section class="gift"><div><span id="giftTime"></span><strong>PREREG200</strong><p id="reward"></p></div><button id="copy"></button></section>
+<section id="opening" hidden><span id="introTitle"></span><h2 id="snowGoal"></h2><p id="snowSteps"></p><small id="snowLimit"></small></section><section class="show"><video controls playsinline preload="none" aria-label="Tower Maker"></video><div><span class="tag">TOWER MAKER</span><h2 id="watch"></h2><div id="episodes"></div></div></section></main>
 <footer><a href="/press/towermaker/">Press kit</a><a href="https://www.youtube.com/shorts/FJsFUygOkiM">YouTube</a><a href="https://www.instagram.com/guris_game/">Instagram</a><a href="https://www.threads.com/@guris_game">Threads</a><a href="https://x.com/guris_studio">X</a><a href="https://cafe.naver.com/gurisgame">Naver Cafe</a></footer>
 <script>
 const $=s=>document.querySelector(s),q=new URLSearchParams(location.search),langs=['ko','en','ja'],src=(q.get('s')||'direct').replace(/[^a-z0-9_-]/gi,'').slice(0,32)||'direct',before=Date.now()<Date.UTC(2026,11,18,15);
+setInterval(()=>{if(lang){paintOpening();if(before && Date.now()>=Date.UTC(2026,11,18,15))location.reload()}},60000);
 const translations=[
 ['세계 최고의 빌딩 키우기','두 층짜리 건물에 첫 가게를 열고, 같은 가게를 합쳐 구름 위 200층까지 키워보세요.','무료 · 광고 및 앱 내 구매 포함','다이아 200개와 두 시간치 수입 · 12월 19일~1월 31일','쿠폰 복사','복사했어요','게임 속 하루','사전예약','경영 시뮬레이션'],
 ['Tower Maker','Open your first shop, merge matching stores and build from two floors to 200.','Free · Ads and in-app purchases','200 diamonds and two hours of income · Dec 19 – Jan 31','Copy code','Copied','Inside the tower','Pre-register','Idle simulation'],
@@ -31,6 +39,31 @@ function choose(j,play){
  if(play)v.play().catch(()=>{});
  document.querySelectorAll('#episodes button').forEach((b,k)=>b.setAttribute('aria-pressed',j===k));
 }
+/* GuRis · 2026 opening challenge. All rewards are handled by the game. */
+const openingWords={
+ ko:['12월 첫 도전','첫 눈송이 60개 모으기','게임에서 썰매가 떨어뜨린 선물을 누르세요. 일일 미션 보상을 받을 때마다 눈송이 20개가 쌓입니다.','눈송이 60개를 모아 이벤트 상점에서 다이아 10개로 교환해 보세요.','설정에서 쿠폰 입력을 열고 PREREG200을 입력하세요. 다이아 200개와 2시간치 수입을 받을 수 있습니다.','한국 시간 2026년 12월 19일~2027년 1월 31일 · 계정당 1회','12월 19일부터 쿠폰 사용 가능','쿠폰 사용 기간','12월 31일까지 · 기기 현지 시간','공식 출시 일정은 각 스토어에서 확인하세요.'],
+ en:['DECEMBER CHALLENGE','Collect your first 60 snowflakes','Tap a gift dropped by the sleigh. Each daily mission reward you claim adds 20 snowflakes.','Trade 60 snowflakes for 10 diamonds in the event shop.','Enter PREREG200 in the coupon section of Settings for 200 diamonds and two hours of income.','Dec 19, 2026 – Jan 31, 2027 (KST) · Once per account','Code opens Dec 19 (KST)','Coupon available','Through Dec 31 · device local time','Check each store for availability.'],
+ ja:['12月のチャレンジ','雪の結晶を60個集めよう','そりから落ちるプレゼントをタップ。デイリーミッションの報酬を受け取るたびに雪の結晶が20個もらえます。','イベントショップで雪の結晶60個をダイヤ10個と交換しましょう。','設定のクーポン入力で PREREG200 を入力すると、ダイヤ200個と2時間分の収入がもらえます。','2026年12月19日～2027年1月31日（韓国時間）・1アカウント1回','12月19日から利用可能','クーポン受付中','12月31日まで・端末の現地時間','配信状況は各ストアでご確認ください。']
+};
+function paintOpening(){
+ const now=new Date(),t=openingWords[lang]||openingWords.en;
+ const start=Date.UTC(2026,11,18,15),stop=Date.UTC(2027,0,31,15);
+ const phase=now.getTime()<start?'before':now.getTime()<stop?'open':'after';
+ const showEvent=now.getFullYear()===2026 && now.getMonth()===11;
+ const gift=$('.gift'),event=$('#opening');
+ gift.hidden=phase==='after';
+ gift.style.display=gift.hidden?'none':'';
+ $('#reward').textContent=t[4]+' '+t[5];
+ $('#giftTime').textContent=t[phase==='before'?6:7];
+ event.hidden=!showEvent;
+ $('#introTitle').textContent=t[0];
+ $('#snowGoal').textContent=t[1];
+ $('#snowSteps').textContent=t[2]+' '+t[3];
+ $('#snowLimit').textContent=t[8];
+ $('#storeNote').textContent=t[9];
+}
+
+
 function render(l){
  lang=langs.includes(l)?l:'en';document.documentElement.lang=lang;txt=translations[langs.indexOf(lang)];
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.lang===lang));
@@ -38,7 +71,7 @@ function render(l){
  $('#tag').textContent=txt[8]+(before?' · '+txt[7]:'');
  $('#ios').href=(lang==='ko'?'https://apps.apple.com/kr/app/%EC%84%B8%EA%B3%84-%EC%B5%9C%EA%B3%A0%EC%9D%98-%EB%B9%8C%EB%94%A9-%ED%82%A4%EC%9A%B0%EA%B8%B0-%EB%B0%A9%EC%B9%98%ED%98%95-%ED%83%80%EC%9B%8C/id6829129449':lang==='ja'?'https://apps.apple.com/jp/app/%E4%B8%96%E7%95%8C%E4%B8%80%E3%81%AE%E3%83%93%E3%83%AB%E3%82%92%E8%82%B2%E3%81%A6%E3%82%88%E3%81%86-%E6%94%BE%E7%BD%AE%E3%82%BF%E3%83%AF%E3%83%BC/id6829129449':'https://apps.apple.com/app/apple-store/id6829129449')+'?pt=1800860&ct=tower_'+(src||'direct')+'&mt=8';
  $('#play').href='https://play.google.com/store/apps/details?id=com.guris.towermaker&hl='+lang+'&referrer='+encodeURIComponent('utm_source='+src+'&utm_medium=organic&utm_campaign=tower_launch');
- $('.gift').hidden=Date.now()>=Date.UTC(2027,0,31,15);
+ paintOpening();
  $('#episodes').replaceChildren(...clips.map((c,j)=>{const b=document.createElement('button');b.textContent=c[1+langs.indexOf(lang)];b.onclick=()=>{choose(j,true);if(innerWidth<760)$('video').scrollIntoView({block:'center'})};return b}));
  choose(current,false);
 }
