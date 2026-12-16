@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tower Maker: Idle Skyscraper | GuRis Southeast Asia</title>
+<meta name="description" content="Build from a bakery to 200 floors. Pick your local Google Play and App Store pages, watch gameplay and download the GuRis press kit.">
+<meta property="og:image" content="https://guris.kr/sea/en-US-cover.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/tower/icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,'Leelawadee UI',sans-serif;color:#f3f7ff;background:radial-gradient(ellipse at top,#193e71 0,#09122a 55%);min-height:100vh}
+main,header,footer{width:min(94%,1080px);margin:auto}header,footer,nav,.brand{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header,footer{padding:18px 0}a{color:#dfedff;text-underline-offset:4px}a:hover{color:#ffdf8a}.brand{font-size:21px;font-weight:800;text-decoration:none}header img{border-radius:10px}select{border:1px solid #6586af;border-radius:10px;background:#112446;color:white;font:inherit;font-size:16px;padding:9px 10px;max-width:62%}
+.hero{background:#132c52;border-radius:24px;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;border:1px solid #36537b}.hero img{width:100%;height:auto;display:block}.intro{padding:clamp(22px,3.5vw,44px)}b{color:#ffdc79}h1{font-size:clamp(28px,3vw,40px);line-height:1.18;letter-spacing:-.025em;margin:12px 0}h2{font-size:26px;margin:30px 0 14px}.intro p{margin:12px 0 20px;color:#dfedff}.stores{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stores a{display:block;padding:11px 4px;background:#ffd564;border-radius:12px;text-align:center;color:#0e2142;font-weight:750;text-decoration:none}.stores a+a{background:#fff}.stores small{display:block;color:inherit;font-weight:550}small{font-size:14px;color:#c3d6eb}.intro>small{display:block;margin-top:14px}
+.gallery,.clips{display:grid;grid-template-columns:1fr 1fr;gap:18px}.clips{grid-template-columns:minmax(0,1fr) minmax(0,2.25fr)}video,.gallery img{display:block;width:100%;border-radius:15px;background:#060f23;margin-bottom:8px}.gallery img{aspect-ratio:16/9}video{aspect-ratio:16/9}#short{aspect-ratio:9/16}footer{border-top:1px solid #36537b;margin-top:32px;font-size:14px}a:focus-visible,select:focus-visible{outline:3px solid #72efd9;outline-offset:3px}
+@media(max-width:800px){.hero{display:flex;flex-direction:column-reverse}.intro{width:100%}.clips,.gallery{grid-template-columns:1fr}.clips article:first-child{width:min(100%,345px);margin:auto}.brand{font-size:18px}.brand img{width:30px;height:30px}.stores a{font-size:16px}.intro{padding:19px}header{padding:12px 0}h1{font-size:28px}}
+[hidden]{display:none!important}
+</style></head>
+<body><header><a class="brand" href="/"><img src="/assets/tower/icon.png" alt="" width="38" height="38">GuRis</a>
+<select id="market" aria-label="Country / Region">
+<option value="id">Indonesia</option><option value="th">ไทย</option><option value="vn">Việt Nam</option><option value="my">Malaysia</option><option value="ph">Philippines</option><option value="sg" selected>Singapore</option><option value="kh">Cambodia</option><option value="la">Laos</option><option value="mm">Myanmar</option>
+</select></header>
+<main><section class="hero"><div class="intro"><b id="state"></b><h1 id="name">Tower Maker: Idle Skyscraper</h1><p id="lead"></p>
+<div class="stores"><a id="gp" href="https://play.google.com/store/apps/details?id=com.guris.towermaker&amp;hl=en&amp;gl=SG">Google Play<small>Android</small></a><a id="ios" href="https://apps.apple.com/sg/app/tower-maker-idle-skyscraper/id6829129449">App Store<small>iOS</small></a></div><small id="cost"></small></div><img id="cover" src="en-US-cover.png" alt="Tower Maker" width="1024" height="500"></section>
+<h2 id="videoTitle">Gameplay</h2><section class="clips"><article id="reel"><video id="short" controls playsinline preload="none" aria-label="Tower Maker"></video><a id="save" download>↓ MP4 · 19s</a></article><article><video id="trailer" controls playsinline preload="none" src="../us/game.mp4" poster="../us/game4.jpg" aria-label="Trailer"></video><a href="../us/game.mp4" download>↓ MP4 · 30s · English</a><p><small id="note"></small></p></article></section>
+<section id="press"><h2 id="pressTitle">Press kit</h2><p>1920 × 1080 · © GuRis</p><div class="gallery"></div></section>
+</main><footer>© GuRis<nav><a href="https://x.com/guris_studio">X</a><a href="https://www.instagram.com/guris_game/">Instagram</a><a href="mailto:gurisgamestudio@gmail.com">gurisgamestudio@gmail.com</a></nav></footer>
+<script>
+const $=s=>document.querySelector(s),q=new URLSearchParams(location.search),src=(q.get('s')||'direct').replace(/[^a-z0-9_-]/gi,'').slice(0,24)||'direct';
+const copy={
+ en:['Idle Skyscraper','Start with a bakery, open shops and keep the lifts moving. Reach floor 200 and watch the tower light up.','Pre-register','Pre-order','Free to play with ads and in-app purchases.','Gameplay','Edited and sped up. Game footage in English.','Press kit'],
+ id:['Pencakar Langit','Mulai dari toko roti, buka gerai baru dan tambah lift. Bangun hingga 200 lantai dan lihat menaramu menyala saat malam tiba.','Praregistrasi','Prapesan','Gratis dimainkan dengan iklan dan pembelian dalam aplikasi.','Video permainan','Rekaman berbahasa Inggris telah disunting dan dipercepat.','Materi pers'],
+ th:['ตึกระฟ้าไอเดิล','เริ่มจากร้านขนมปัง เปิดร้านใหม่ เพิ่มลิฟต์ แล้วสร้างตึกให้สูงถึง 200 ชั้น รอชมแสงไฟยามค่ำคืนกันเลย','ลงทะเบียนล่วงหน้า','สั่งซื้อล่วงหน้า','เล่นฟรี มีโฆษณาและการซื้อภายในแอป','วิดีโอเกมเพลย์','ภาพเกมภาษาอังกฤษผ่านการตัดต่อและเร่งความเร็ว','สื่อสำหรับสื่อมวลชน'],
+ vi:['Xây Nhà Chọc Trời','Bắt đầu từ một tiệm bánh, mở thêm cửa hàng và lắp thang máy. Xây lên đến tầng 200 rồi ngắm cả tòa nhà sáng đèn về đêm.','Đăng ký trước','Đặt trước','Chơi miễn phí, có quảng cáo và mua hàng trong ứng dụng.','Video trò chơi','Cảnh chơi bằng tiếng Anh đã được biên tập và tua nhanh.','Tư liệu báo chí'],
+ ms:['Pencakar Langit','Bermula dengan kedai roti, buka kedai baharu dan tambah lif. Bina menara setinggi 200 tingkat dan lihat lampunya bersinar pada waktu malam.','Pradaftar','Prapesan','Percuma dengan iklan dan pembelian dalam aplikasi.','Video permainan','Rakaman permainan dalam bahasa Inggeris telah disunting dan dipercepat.','Bahan media']
+};
+const names={id:'Indonesia',th:'ไทย',vn:'Việt Nam',my:'Malaysia',ph:'Philippines',sg:'Singapore',kh:'Cambodia',la:'Laos',mm:'Myanmar'};
+function render(c){
+ const lang=({id:'id',th:'th',vn:'vi',my:'ms'})[c]||'en',v=['kh','la','mm'].includes(c)?'sg':c,t=copy[lang],pre=Date.now()<Date.UTC(2026,11,18,['id','th','vn','kh','la'].includes(c)?17:16,c==='mm'?90:0);
+ document.documentElement.lang=lang;$('#market').value=c;$('#state').textContent=names[c]+' · Android / iOS';$('#name').textContent='Tower Maker: '+t[0];$('#lead').textContent=t[1];
+ $('#cover').src=({id:'id',th:'th',vi:'vi'}[lang]||'en-US')+'-cover.png';
+ $('#gp').href='https://play.google.com/store/apps/details?id=com.guris.towermaker&hl='+lang+'&gl='+c.toUpperCase()+'&referrer='+encodeURIComponent('utm_source=sea_'+src+'&utm_medium=organic&utm_campaign=tower_'+c);
+ $('#ios').href='https://apps.apple.com/'+c+'/app/tower-maker-idle-skyscraper/id6829129449?pt=1800860&ct=sea_'+c+'_'+src+'&mt=8';
+ $('#gp small').textContent=pre?t[2]:'Android';$('#ios small').textContent=pre?t[3]:'iOS';$('#cost').textContent=t[4];$('#videoTitle').textContent=t[5];$('#note').textContent=t[6];$('#pressTitle').textContent=t[7];
+ $('#reel').hidden=!pre;$('#trailer').parentElement.style.gridColumn=pre?'':'1/-1';$('#short').pause();if(pre){$('#short').poster=v+'.jpg';$('#short').src=v+'.mp4';$('#save').href=v+'.mp4'}
+}
+for(let i=1;i<=4;i++){const a=document.createElement('a'),img=new Image();a.href=img.src='../us/game'+i+'.jpg';a.download='';img.alt=['Collecting income','Managers','Tower growth','Night view'][i-1];img.loading='lazy';a.append(img,'↓ JPG 0'+i);$('.gallery').append(a)}
+for(const el of document.querySelectorAll('video'))el.onplay=()=>document.querySelectorAll('video').forEach(other=>{if(el!==other)other.pause()});
+$('#market').onchange=e=>{const c=e.target.value;q.set('c',c);history.replaceState(null,'','?'+q);render(c)};
+const region=navigator.language.split('-').pop().toLowerCase(),fallback=({vi:'vn',ms:'my',fil:'ph',km:'kh',lo:'la',my:'mm'})[navigator.language]||region;
+render([q.get('c'),fallback,'sg'].find(k=>Object.hasOwn(names,k)));
+</script></body></html>
