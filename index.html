@@ -318,9 +318,9 @@ const GAMES = [
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 // Store links stay neutral after the expected date, including during staged rollout.
 const dayOneLabels={
- ko:['iOS 12월 19일 출시 예정','스토어에서 확인','첫날 이벤트와 쿠폰','게임 설정에서 입력 · 다이아 200개와 수입 2시간치 · 12/19~1/31 (한국 시간)','게임 안내'],
- en:['iOS expected Dec 19','Check stores','Event and coupon','Enter in Settings for 200 diamonds and two hours of income · Dec 19 – Jan 31 (KST)','Featured game'],
- ja:['iOS 12月19日配信予定','ストアを確認','イベントとクーポン','設定で入力 · ダイヤ200個と2時間分の収入 · 12/19〜1/31（韓国時間）','注目のゲーム']
+ ko:['iOS 12월 19일 출시 예정','NEW · 지금 다운로드','첫날 이벤트와 쿠폰','게임 설정에서 입력 · 다이아 200개와 수입 2시간치 · 12/19~1/31 (한국 시간)','게임 안내'],
+ en:['iOS expected Dec 19','NEW · Out now','Event and coupon','Enter in Settings for 200 diamonds and two hours of income · Dec 19 – Jan 31 (KST)','Featured game'],
+ ja:['iOS 12月19日配信予定','NEW · 配信中','イベントとクーポン','設定で入力 · ダイヤ200個と2時間分の収入 · 12/19〜1/31（韓国時間）','注目のゲーム']
 };
 for(const [l,words] of Object.entries(dayOneLabels)){
  const t=T[l];t.launch_tag=LAUNCHED?words[1]:words[0];t.coupon_s=words[3];
